@@ -18,7 +18,7 @@
         </nav>
     </header>
     <main>
-    vueGenerale
+    
 
     </main>
     <footer>
