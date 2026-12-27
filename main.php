@@ -1,21 +1,10 @@
 <?php
 // Contrôleur principal : choisit la page à afficher puis l'insère dans le gabarit général.
 
-// Liste des projets (clé = nom du fichier dans vue/projet/)
-$projets = [
-    'hypermension' => [
-        'titre'       => 'Hypermension',
-        'resume'      => 'Jeu de puzzle en 3D dans un seul plan 2D, basé sur les changements de plan.',
-    ],
-    'dyslexinator' => [
-        'titre'       => 'Dyslexinator',
-        'resume'      => 'Simulateur de dyslexie interactif en C# avec MonoGame.',
-    ],
-    'game_jam' => [
-        'titre'       => 'Game jams',
-        'resume'      => 'Les jeux réalisés pendant des game jams.',
-    ],
-];
+require __DIR__ . '/fonctions.php';
+
+// Projets : un fichier par projet dans donnees/projets/ (voir donnees/projets/_modele.php)
+$projets = chargerProjets();
 
 // Pages autorisées : clé = paramètre ?page=..., valeur = [titre, fichier de vue]
 $pages = [
@@ -29,9 +18,11 @@ $page = $_GET['page'] ?? 'accueil';
 
 if ($page === 'projet' && isset($_GET['nom'], $projets[$_GET['nom']])) {
     // Page de détail d'un projet
-    $nomProjet = $_GET['nom'];
-    $titre     = $projets[$nomProjet]['titre'];
-    $vue       = 'vue/projet.php';
+    $nomProjet   = $_GET['nom'];
+    $projet      = $projets[$nomProjet];
+    $competences = require __DIR__ . '/donnees/competences.php';
+    $titre       = $projet['titre'];
+    $vue         = 'vue/projet.php';
 } elseif (isset($pages[$page])) {
     [$titre, $vue] = $pages[$page];
 } else {

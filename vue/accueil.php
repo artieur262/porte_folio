@@ -9,7 +9,7 @@
     <ul>
         <?php foreach ($projets as $nom => $projet): ?>
             <li>
-                <a href="main.php?page=projet&amp;nom=<?= urlencode($nom) ?>"><?= htmlspecialchars($projet['titre']) ?></a>
+                <a href="<?= lienProjet($nom) ?>"><?= htmlspecialchars($projet['titre']) ?></a>
             </li>
         <?php endforeach; ?>
     </ul>

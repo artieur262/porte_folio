@@ -1,0 +1,77 @@
+<?php
+// MODÈLE DE PROJET : copie ce fichier, renomme-le (ex. mon_projet.php, sans "_" au début)
+// et remplis les champs. Le nom du fichier sert d'adresse : main.php?page=projet&nom=mon_projet
+// Un champ laissé vide s'affiche « À compléter » sur le site.
+// Les textes longs s'écrivent entre <<<'HTML' et HTML : on peut y mettre des apostrophes et des balises.
+
+return [
+    'titre'  => 'Nom du projet',
+    'ordre'  => 99,                     // position dans la liste (1 = en premier)
+    'resume' => 'Une phrase qui décrit le projet.',
+
+    // ---- Informations clés ----
+    'type'          => 'academique',    // 'academique', 'personnel' ou 'professionnel'
+    'cadre'         => 'SAÉ 3.01',      // SAÉ, game jam, Nuit de l'info, stage...
+    'statut'        => 'Terminé',       // Terminé, En cours, Prototype...
+    'periode'       => 'Sept. – déc. 2025',
+    'duree'         => '3 mois',
+    'taille_equipe' => 4,               // 1 = seul, null = pas encore renseigné
+    'role'          => 'Développeur back-end',
+    'technos'       => ['PHP', 'MySQL', 'Git'],
+
+    'vignette' => 'images/projets/mon_projet/vignette.png',   // image de la carte et de la bannière
+    'liens'    => [
+        ['texte' => 'Code source', 'url' => 'https://github.com/...'],
+        ['texte' => 'Démo',        'url' => 'https://...'],
+    ],
+
+    // ---- Contexte : commande, contraintes, durée, seul ou en équipe ----
+    'contexte' => <<<'HTML'
+        <p>Pourquoi ce projet existe, qui l'a demandé, quelles étaient les contraintes.</p>
+        HTML,
+
+    // ---- Méthodes de travail : organisation, outils, étapes ----
+    'methodes' => <<<'HTML'
+        <p>Comment vous vous êtes organisés (méthode agile, Trello, Git, réunions...).</p>
+        HTML,
+
+    // ---- Résultats obtenus ----
+    'resultats' => <<<'HTML'
+        <p>Ce qui fonctionne à la fin du projet.</p>
+        HTML,
+
+    // ---- Preuves : captures, GIF, vidéos (mp4/webm) commentés ----
+    'preuves' => [
+        ['fichier' => 'images/projets/mon_projet/capture1.png', 'legende' => 'Ce que montre la capture.'],
+        ['fichier' => 'images/projets/mon_projet/demo.mp4',     'legende' => 'Vidéo de démonstration.'],
+    ],
+
+    // ---- Compétences du BUT (clés et AC : voir donnees/competences.php) ----
+    'competences' => [
+        'realiser' => [
+            'ac'            => [1, 3],
+            'justification' => 'Comment ce projet prouve ces apprentissages critiques.',
+        ],
+        'collaborer' => [
+            'ac'            => [3],
+            'justification' => 'Exemple concret de travail en équipe.',
+        ],
+    ],
+
+    // ---- Contribution personnelle (obligatoire pour un projet en équipe) ----
+    'contribution' => <<<'HTML'
+        <ul>
+            <li>Ce que j'ai fait moi-même.</li>
+        </ul>
+        HTML,
+
+    // ---- Bilan : apprentissages techniques et humains ----
+    'apprentissages' => [
+        'techniques' => <<<'HTML'
+            <p>Ce que j'ai appris techniquement.</p>
+            HTML,
+        'humains' => <<<'HTML'
+            <p>Ce que j'ai appris sur le travail en équipe, la communication...</p>
+            HTML,
+    ],
+];

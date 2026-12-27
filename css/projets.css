@@ -1,0 +1,532 @@
+/* =========================================================
+   Pages Projets : liste et page complète d'un projet
+   (les variables de couleur viennent de style.css)
+   ========================================================= */
+
+/* ---------- Éléments communs ---------- */
+[hidden] {
+    display: none !important;
+}
+
+.entete-page {
+    margin-bottom: 2rem;
+}
+
+.entete-page p {
+    max-width: 60ch;
+    color: var(--texte-doux);
+}
+
+.badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 0.75rem;
+}
+
+.badge {
+    padding: 0.2rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    background: var(--accent-clair);
+    color: var(--accent);
+}
+
+.badge-academique    { background: #e3f0fb; color: #1565c0; }
+.badge-personnel     { background: #f3e8fb; color: #7b1fa2; }
+.badge-professionnel { background: #e6f4ea; color: #2e7d32; }
+.badge-statut        { background: transparent; color: var(--texte-doux); border: 1px solid var(--bordure); }
+.badge-vide          { background: transparent; color: var(--texte-doux); border: 1px dashed var(--bordure); }
+
+@media (prefers-color-scheme: dark) {
+    .badge-academique    { background: #15304a; color: #90caf9; }
+    .badge-personnel     { background: #33204a; color: #ce93d8; }
+    .badge-professionnel { background: #1b3a24; color: #a5d6a7; }
+}
+
+.technos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.technos li {
+    padding: 0.15rem 0.6rem;
+    border: 1px solid var(--bordure);
+    border-radius: 6px;
+    background: var(--fond);
+    font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+    font-size: 0.8rem;
+}
+
+.bouton {
+    display: inline-block;
+    padding: 0.6rem 1.2rem;
+    border-radius: var(--rayon);
+    background: var(--accent);
+    color: #fff;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+
+.bouton:hover {
+    background: var(--accent-fonce);
+    color: #fff;
+    text-decoration: none;
+}
+
+/* Contenu pas encore rédigé : bien visible pour ne pas l'oublier */
+.a-completer {
+    padding: 0.8rem 1rem;
+    border: 2px dashed var(--bordure);
+    border-radius: 8px;
+    color: var(--texte-doux);
+    font-style: italic;
+}
+
+.a-completer-court {
+    color: var(--texte-doux);
+    font-style: italic;
+}
+
+/* ---------- Liste des projets ---------- */
+.filtres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.filtre {
+    margin: 0;
+    padding: 0.45rem 1rem;
+    border: 1px solid var(--bordure);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--texte-doux);
+    font-weight: 500;
+}
+
+.filtre span {
+    margin-left: 0.3rem;
+    font-size: 0.8rem;
+    opacity: 0.7;
+}
+
+.filtre:hover {
+    background: var(--accent-clair);
+    color: var(--texte);
+}
+
+.filtre[aria-pressed="true"] {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: #fff;
+}
+
+#liste-projets {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.carte-projet {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--bordure);
+    border-radius: var(--rayon);
+    background: var(--surface);
+    box-shadow: var(--ombre);
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+.carte-projet:hover,
+.carte-projet:focus-within {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+    box-shadow: var(--ombre-survol);
+}
+
+.carte-vignette {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 9;
+    background: linear-gradient(135deg, var(--accent-clair), var(--fond));
+    color: var(--accent);
+    font-size: 3rem;
+    font-weight: 800;
+}
+
+.carte-vignette img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.carte-corps {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 1.25rem 1.5rem 1.5rem;
+}
+
+.carte-corps h2 {
+    margin-bottom: 0.4rem;
+    font-size: 1.3rem;
+}
+
+.carte-corps h2 a {
+    color: var(--texte);
+}
+
+/* Toute la carte est cliquable */
+.carte-corps h2 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+.carte-corps h2 a:hover {
+    text-decoration: none;
+}
+
+.carte-corps > p {
+    flex: 1;
+    color: var(--texte-doux);
+}
+
+.carte-corps .technos {
+    margin-bottom: 1rem;
+}
+
+.carte-lien {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+/* ---------- Page d'un projet : en-tête ---------- */
+.fil-ariane {
+    margin-bottom: 1.25rem;
+    font-size: 0.9rem;
+    color: var(--texte-doux);
+}
+
+.fil-ariane span[aria-hidden] {
+    margin: 0 0.3rem;
+}
+
+.fiche-entete h1 {
+    margin-bottom: 0.4em;
+}
+
+.chapo {
+    max-width: 60ch;
+    font-size: 1.2rem;
+    color: var(--texte-doux);
+}
+
+.fiche-liens {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.25rem;
+}
+
+.fiche-banniere {
+    margin: 2rem 0;
+    overflow: hidden;
+    border: 1px solid var(--bordure);
+    border-radius: var(--rayon);
+    box-shadow: var(--ombre);
+}
+
+.fiche-banniere img {
+    display: block;
+    width: 100%;
+    max-height: 480px;
+    object-fit: cover;
+}
+
+.banniere-vide {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 21 / 9;
+    padding: 1rem;
+    background: linear-gradient(135deg, var(--accent-clair), var(--fond));
+    color: var(--texte-doux);
+    text-align: center;
+}
+
+.banniere-vide code {
+    font-size: 0.8rem;
+}
+
+/* Informations clés */
+.fiche-infos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1px;
+    margin: 0 0 3rem;
+    overflow: hidden;
+    border: 1px solid var(--bordure);
+    border-radius: var(--rayon);
+    background: var(--bordure);
+}
+
+.fiche-infos > div {
+    padding: 1rem 1.2rem;
+    background: var(--surface);
+}
+
+.fiche-infos dt {
+    margin-bottom: 0.3rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--texte-doux);
+}
+
+.fiche-infos dd {
+    margin: 0;
+    font-weight: 500;
+}
+
+/* ---------- Page d'un projet : sommaire et contenu ---------- */
+.fiche-corps {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 3rem;
+    align-items: start;
+}
+
+.fiche-sommaire {
+    position: sticky;
+    top: 6rem;
+}
+
+.fiche-sommaire p {
+    margin-bottom: 0.6rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--texte-doux);
+}
+
+.fiche-sommaire ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-left: 2px solid var(--bordure);
+}
+
+.fiche-sommaire a {
+    display: block;
+    margin-left: -2px;
+    padding: 0.35rem 0 0.35rem 1rem;
+    border-left: 2px solid transparent;
+    color: var(--texte-doux);
+    font-size: 0.95rem;
+}
+
+.fiche-sommaire a:hover {
+    border-left-color: var(--accent);
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.fiche-contenu {
+    min-width: 0;
+}
+
+.fiche-contenu > section {
+    margin-bottom: 3rem;
+    scroll-margin-top: 6rem;
+}
+
+.fiche-contenu h2 {
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--bordure);
+}
+
+.fiche-contenu ul {
+    padding-left: 1.2rem;
+}
+
+/* Preuves */
+.galerie {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+}
+
+.preuve {
+    margin: 0;
+}
+
+.preuve-media {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border: 1px solid var(--bordure);
+    border-radius: 8px;
+    background: var(--surface);
+}
+
+.preuve a:hover .preuve-media {
+    border-color: var(--accent);
+}
+
+.preuve-vide .preuve-media {
+    display: grid;
+    place-items: center;
+    border: 2px dashed var(--bordure);
+    color: var(--texte-doux);
+    font-style: italic;
+}
+
+.preuve figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--texte-doux);
+}
+
+/* Compétences du BUT (la couleur vient du référentiel : --couleur) */
+.competences {
+    display: grid;
+    gap: 1rem;
+}
+
+.competence {
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--bordure);
+    border-left: 6px solid var(--couleur);
+    border-radius: var(--rayon);
+    background: var(--surface);
+}
+
+.competence header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.9rem;
+}
+
+.competence-nom {
+    padding: 0.2rem 0.8rem;
+    border-radius: 6px;
+    background: var(--couleur);
+    color: #fff;
+    font-weight: 700;
+}
+
+.competence-niveau {
+    font-size: 0.9rem;
+    color: var(--texte-doux);
+}
+
+.fiche-contenu .competence .ac {
+    margin: 0 0 1rem;
+    padding: 0;
+    list-style: none;
+}
+
+.competence .ac li {
+    margin-bottom: 0.4rem;
+}
+
+.competence .ac strong {
+    display: inline-block;
+    min-width: 3.2rem;
+    color: var(--couleur);
+}
+
+.competence > p:last-child {
+    margin: 0;
+}
+
+/* Bilan */
+.bilan {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.25rem;
+}
+
+.bilan > div {
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--bordure);
+    border-radius: var(--rayon);
+    background: var(--surface);
+}
+
+/* ---------- Navigation entre projets ---------- */
+.fiche-navigation {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 1rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--bordure);
+}
+
+.fiche-navigation .precedent,
+.fiche-navigation .suivant {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--bordure);
+    border-radius: var(--rayon);
+    background: var(--surface);
+    color: var(--texte);
+    font-weight: 600;
+}
+
+.fiche-navigation span {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--texte-doux);
+}
+
+.fiche-navigation .precedent:hover,
+.fiche-navigation .suivant:hover {
+    border-color: var(--accent);
+    text-decoration: none;
+}
+
+.fiche-navigation .precedent { grid-column: 1; }
+.fiche-navigation .tous      { grid-column: 2; }
+.fiche-navigation .suivant   { grid-column: 3; text-align: right; }
+
+/* ---------- Petits écrans ---------- */
+@media (max-width: 800px) {
+    .fiche-corps {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .fiche-sommaire {
+        position: static;
+        margin-bottom: 2rem;
+    }
+
+    .fiche-navigation {
+        grid-template-columns: 1fr;
+    }
+
+    .fiche-navigation .precedent,
+    .fiche-navigation .tous,
+    .fiche-navigation .suivant {
+        grid-column: 1;
+        text-align: left;
+    }
+}

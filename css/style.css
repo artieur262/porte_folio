@@ -94,7 +94,7 @@ img {
 }
 
 /* ---------- En-tête et menu ---------- */
-header {
+body > header {
     position: sticky;
     top: 0;
     z-index: 10;
@@ -120,7 +120,7 @@ header {
     text-decoration: none;
 }
 
-nav ul {
+body > header nav ul {
     display: flex;
     flex-wrap: wrap;
     gap: 0.25rem;
@@ -129,7 +129,7 @@ nav ul {
     list-style: none;
 }
 
-nav a {
+body > header nav a {
     display: block;
     padding: 0.4rem 0.9rem;
     border-radius: 999px;
@@ -137,13 +137,13 @@ nav a {
     font-weight: 500;
 }
 
-nav a:hover {
+body > header nav a:hover {
     color: var(--texte);
     background: var(--accent-clair);
     text-decoration: none;
 }
 
-nav a[aria-current="page"] {
+body > header nav a[aria-current="page"] {
     color: var(--accent);
     background: var(--accent-clair);
 }
@@ -266,67 +266,6 @@ main > section {
     font-size: 0.95rem;
 }
 
-/* ---------- Liste des projets ---------- */
-#liste-projets {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 1.5rem;
-}
-
-.carte-projet {
-    display: flex;
-    flex-direction: column;
-    padding: 1.5rem;
-    border: 1px solid var(--bordure);
-    border-radius: var(--rayon);
-    background: var(--surface);
-    box-shadow: var(--ombre);
-    transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.carte-projet:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--ombre-survol);
-}
-
-.carte-projet p {
-    flex: 1;
-    color: var(--texte-doux);
-}
-
-.carte-projet a {
-    font-weight: 600;
-}
-
-/* ---------- Détail d'un projet ---------- */
-.projet {
-    padding: 2rem;
-    border: 1px solid var(--bordure);
-    border-radius: var(--rayon);
-    background: var(--surface);
-    box-shadow: var(--ombre);
-}
-
-.projet h2 {
-    margin-top: 1.5em;
-}
-
-.projet ul {
-    padding-left: 1.2rem;
-}
-
-.projet li {
-    margin-bottom: 0.4rem;
-}
-
-.retour {
-    margin-top: 1.5rem;
-}
-
-.retour a {
-    font-weight: 600;
-}
-
 /* ---------- Contact ---------- */
 #coordonnees ul {
     padding: 0;
@@ -389,7 +328,7 @@ button:hover {
 }
 
 /* ---------- Pied de page ---------- */
-footer {
+body > footer {
     padding: 1.5rem;
     border-top: 1px solid var(--bordure);
     text-align: center;
@@ -397,23 +336,19 @@ footer {
     font-size: 0.9rem;
 }
 
-footer p {
+body > footer p {
     margin: 0;
 }
 
 /* ---------- Petits écrans ---------- */
 @media (max-width: 600px) {
-    header {
+    body > header {
         flex-direction: column;
         align-items: flex-start;
     }
 
     main {
         padding: 2rem 1rem;
-    }
-
-    .projet {
-        padding: 1.25rem;
     }
 }
 
