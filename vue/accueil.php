@@ -1,0 +1,16 @@
+<section id="presentation">
+    <h1>Prénom Nom</h1>
+    <p>Étudiant en BUT Informatique (parcours RA-DV) à l'IUT de Montpellier-Sète.</p>
+    <a href="main.php?page=projets">Voir mes projets</a>
+</section>
+
+<section id="projets-recents">
+    <h2>Projets récents</h2>
+    <ul>
+        <?php foreach ($projets as $nom => $projet): ?>
+            <li>
+                <a href="main.php?page=projet&amp;nom=<?= urlencode($nom) ?>"><?= htmlspecialchars($projet['titre']) ?></a>
+            </li>
+        <?php endforeach; ?>
+    </ul>
+</section>
