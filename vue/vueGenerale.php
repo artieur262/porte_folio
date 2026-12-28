@@ -1,3 +1,11 @@
+<?php
+// Gabarit commun. Ces variables sont définies dans main.php avant l'inclusion :
+/** @var string $titre Titre de la page */
+/** @var string $page  Page demandée (accueil, projets, projet...) */
+/** @var string $vue   Fichier de la vue à afficher */
+/** @var array  $projets Tous les projets, pour le sous-menu */
+$projetActuel = $nomProjet ?? null;   // projet affiché, s'il y en a un
+?>
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -16,7 +24,22 @@
             <ul>
                 <li><a href="main.php?page=accueil" <?= $page === 'accueil' ? 'aria-current="page"' : '' ?>>Accueil</a></li>
                 <li><a href="main.php?page=apropos" <?= $page === 'apropos' ? 'aria-current="page"' : '' ?>>À propos</a></li>
-                <li><a href="main.php?page=projets" <?= in_array($page, ['projets', 'projet']) ? 'aria-current="page"' : '' ?>>Projets</a></li>
+                <li class="menu-deroulant">
+                    <a href="main.php?page=projets" class="<?= in_array($page, ['projets', 'projet']) ? 'actif' : '' ?>" <?= $page === 'projets' ? 'aria-current="page"' : '' ?>>Projets</a>
+                    <ul class="sous-menu">
+                        <li><a href="main.php?page=projets" <?= $page === 'projets' ? 'aria-current="page"' : '' ?>>Tous les projets</a></li>
+                        <?php foreach ($projets as $nomMenu => $projetMenu): ?>
+                            <li>
+                                <a href="<?= lienProjet($nomMenu) ?>" <?= $nomMenu === $projetActuel ? 'aria-current="page"' : '' ?>>
+                                    <?= e($projetMenu['titre']) ?>
+                                    <?php if (!empty($projetMenu['type'])): ?>
+                                        <small><?= e(TYPES_PROJET[$projetMenu['type']] ?? '') ?></small>
+                                    <?php endif; ?>
+                                </a>
+                            </li>
+                        <?php endforeach; ?>
+                    </ul>
+                </li>
                 <li><a href="main.php?page=contact" <?= $page === 'contact' ? 'aria-current="page"' : '' ?>>Contact</a></li>
             </ul>
         </nav>

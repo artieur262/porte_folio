@@ -1,4 +1,6 @@
 <?php
+/** @var array $projets Tous les projets (défini dans main.php) */
+
 // Nombre de projets par type, pour les filtres
 $nbParType = array_count_values(array_filter(array_column($projets, 'type')));
 ?>

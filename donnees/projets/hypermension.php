@@ -6,14 +6,13 @@ return [
     'ordre'  => 1,
     'resume' => 'Jeu de puzzle en 3D dans un seul plan 2D, basé sur les changements de plan.',
 
-    'type'          => null,   // à préciser : 'academique', 'personnel' ou 'professionnel'
-    'cadre'         => '',
-    'statut'        => 'Prototype',
-    'periode'       => '',
-    'duree'         => '',
-    'taille_equipe' => null,
-    'role'          => '',
-    'technos'       => [],
+    'type'          => 'personnel',   // à préciser : 'academique', 'personnel' ou 'professionnel'
+    'cadre'         => 'personnel',
+    'statut'        => 'V1 terminée (V2 en cours)',
+    'periode'       => '2023-2026',
+    'duree'         => '3 ans',
+    'taille_equipe' => "seul",
+    'technos'       => ["python", "pygame"],
 
     'vignette' => 'images/projets/hypermension/vignette.png',
     'liens'    => [],

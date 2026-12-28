@@ -143,9 +143,71 @@ body > header nav a:hover {
     text-decoration: none;
 }
 
-body > header nav a[aria-current="page"] {
+body > header nav a[aria-current="page"],
+body > header nav a.actif {
     color: var(--accent);
     background: var(--accent-clair);
+}
+
+/* ---------- Sous-menu des projets ---------- */
+.menu-deroulant {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+body > header nav .sous-menu {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 0;
+    z-index: 20;
+    display: none;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 0.1rem;
+    min-width: 240px;
+    padding: 0.5rem;
+    border: 1px solid var(--bordure);
+    border-radius: var(--rayon);
+    background: var(--surface);
+    box-shadow: var(--ombre-survol);
+}
+
+/* Zone invisible pour que le menu ne se ferme pas entre le lien et la liste */
+.sous-menu::before {
+    content: "";
+    position: absolute;
+    top: -0.6rem;
+    left: 0;
+    right: 0;
+    height: 0.6rem;
+}
+
+/* Le sous-menu n'apparaît qu'au survol de « Projets » */
+.menu-deroulant:hover .sous-menu {
+    display: flex;
+}
+
+body > header nav .sous-menu a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border-radius: 8px;
+    color: var(--texte);
+}
+
+.sous-menu small {
+    color: var(--texte-doux);
+    font-size: 0.75rem;
+    font-weight: 400;
+}
+
+/* Séparateur sous « Tous les projets » */
+.sous-menu > li:first-child {
+    margin-bottom: 0.3rem;
+    padding-bottom: 0.3rem;
+    border-bottom: 1px solid var(--bordure);
 }
 
 /* ---------- Contenu ---------- */

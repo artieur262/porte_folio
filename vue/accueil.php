@@ -1,3 +1,4 @@
+<?php /** @var array $projets Tous les projets (défini dans main.php) */ ?>
 <section id="presentation">
     <h1>Prénom Nom</h1>
     <p>Étudiant en BUT Informatique (parcours RA-DV) à l'IUT de Montpellier-Sète.</p>

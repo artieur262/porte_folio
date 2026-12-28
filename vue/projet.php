@@ -1,5 +1,9 @@
 <?php
-// Page complète d'un projet : $projet, $nomProjet et $competences viennent de main.php.
+// Page complète d'un projet. Ces variables sont définies dans main.php avant l'inclusion :
+/** @var array  $projet      Données du projet affiché */
+/** @var string $nomProjet   Nom du fichier du projet (ex. hypermension) */
+/** @var array  $projets     Tous les projets */
+/** @var array  $competences Référentiel des compétences du BUT */
 $p = $projet;
 
 $enEquipe = ($p['taille_equipe'] ?? 0) > 1 || !empty(trim($p['contribution'] ?? ''));
