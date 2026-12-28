@@ -21,17 +21,17 @@ return [
 
     'contexte'  => <<<'HTML'
         <p>
-            On devait créer un jeu avec plusieurs thèmes imposés aléatoirement. ['outils', 'véhicules', 'fantasy'] dans une durée de 48h.
+            Nous devions créer un jeu en 48 heures à partir de trois thèmes imposés aléatoirement : outils, véhicules et fantasy.
         </p>
     HTML,
     'methodes'  => <<<'HTML'
         <p>
-            On a utilisé une division du travail pour répartir les tâches. Chaque parti avec un sous chef spécilalisé [code, design et son]. On a utilisé kanban pour organiser notre travail et git pour le versionning.
+            Nous avons divisé le travail en trois pôles (code, design et son), chacun dirigé par un sous-chef spécialisé. Nous avons utilisé un tableau Kanban pour organiser notre travail et Git pour le versionnage.
         </p>
     HTML,
     'resultats' => <<<'HTML'
         <p>
-            La répartition des respossablités a permis de maximiser l\'efficacité de notre travail et de rendre le projet plus réussi et fini dans les temps impartis.
+            La répartition des responsabilités nous a permis de travailler efficacement et de rendre un projet abouti, terminé dans les temps impartis.
         </p>
     HTML,
     'preuves' => [
@@ -54,7 +54,7 @@ return [
         ],
     ],
 
-    'contribution' => 'je me suis chargé de la programmation et et du level design du jeu.',   // à remplir si le jeu a été fait en équipe
+    'contribution' => 'Je me suis chargé de la programmation et du level design du jeu.',   // à remplir si le jeu a été fait en équipe
 
     'apprentissages' => [
         'techniques' => '',

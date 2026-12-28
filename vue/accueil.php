@@ -52,8 +52,8 @@
 <section id="objectifs">
     <h2>Objectifs</h2>
     <p>
-        Après le BUT Informatique, je souhaite poursuivre mes études en école d'ingénieur en informatique.
-        et aussi développer mes compétences professionnelles.
+        Après le BUT Informatique, je souhaite poursuivre mes études en école d'ingénieur en informatique
+        et continuer à développer mes compétences professionnelles.
     </p>
 </section>
 
@@ -65,7 +65,7 @@
         <li>SQL</li>
         <li>HTML / CSS</li>
         <li>PHP</li>
-        <li>Typescript</li>
+        <li>TypeScript</li>
         <li>Scrum</li>
         <li>Git</li>
 

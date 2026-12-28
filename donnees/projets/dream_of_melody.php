@@ -21,7 +21,7 @@ return [
 
     'contexte'  => <<<'HTML'
         <p>
-            Le thème était "mélodie à l'infini" nous avons 36 heures et une équipe de 6 personnes pour finaliser le jeu.
+            Le thème était « mélodie à l'infini » : nous avions 36 heures et une équipe de 6 personnes pour réaliser le jeu.
         </p>
     HTML,
     'methodes'  => <<<'HTML'
@@ -31,7 +31,7 @@ return [
     HTML,
     'resultats' => <<<'HTML'
         <p>
-            Le jeu est terminé et semi-fonctionnel. J'ai découvert Godot et les game jams et à travailler dans des délais très courts en équipe.
+            Le jeu est terminé et en partie fonctionnel. J'ai découvert Godot et les game jams, et j'ai appris à travailler en équipe dans des délais très courts.
         </p>
     HTML,
 

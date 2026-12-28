@@ -42,7 +42,7 @@
         // ---- Résultats obtenus ----
         'resultats' => <<<'HTML'
         <p>
-            Nous avons rencontré plusieurs difficultés, notamment des problèmes de framework boster à l'IA rempli de bugs, on a donc du changer de framework pour un autre plus stable, ce qui nous a fait perdre beaucoup de temps. Malgré cela, nous avons réussi à terminer le projet dans les temps impartis et à obtenir un résultat fonctionnel.
+            Nous avons rencontré plusieurs difficultés, notamment un framework généré par l'IA et rempli de bugs : nous avons donc dû le remplacer par un framework plus stable, ce qui nous a fait perdre beaucoup de temps. Malgré cela, nous avons réussi à terminer le projet dans les temps impartis et à obtenir un résultat fonctionnel.
         </p>
         HTML,
 
@@ -74,7 +74,7 @@
         // Laisse '' (vide) pour un projet fait seul : la section disparaîtra de la page.
         'contribution' => <<<'HTML'
         <p>
-            j'ai participé à l'intégration et à l'animation de la mascotte (Xut).
+            J'ai participé à l'intégration et à l'animation de la mascotte (Xut).
         </p>
         HTML,
 

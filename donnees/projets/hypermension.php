@@ -22,8 +22,8 @@ return [
 
     'contexte' => <<<'HTML'
         <p>
-            hypermension est un prototype qui propose une expérience immersive en 3d dans un seul plan 2d.
-            il est proposé sous la forme d'un jeu de puzzle où le joueur doit résoudre des énigmes pour
+            Hypermension est un prototype qui propose une expérience immersive en 3D dans un seul plan 2D.
+            Il se présente sous la forme d'un jeu de puzzle où le joueur doit résoudre des énigmes pour
             progresser dans le jeu.
 
         </p>
@@ -31,15 +31,15 @@ return [
 
     'methodes' => <<<'HTML'
         <p>
-            j'ai utilisé python et pygame pour créer le jeu. j'ai utilisé git pour versionner le projet.
-            j'ai utilisé une structure de données qui représente l'espace en 3D mais d'afficher uniquement un plan en 2D, et permet de passer d'une face à l'autre (xy, xz...).
+            J'ai utilisé Python et Pygame pour créer le jeu, et Git pour versionner le projet.
+            J'ai utilisé une structure de données qui représente l'espace en 3D tout en n'affichant qu'un plan en 2D, et qui permet de passer d'une face à l'autre (xy, xz...).
         </p>
         HTML,
 
     'resultats' => <<<'HTML'
         <p>
-            les mécaniques du jeu sont basées sur les changements de plan (parallement ou perpendiculairement).
-            j'ai beaucoup appris par ce jeu, notamment sur le fonctionnement des jeux vidéo aussi sur la conception et l'héritage.
+            Les mécaniques du jeu sont basées sur les changements de plan (parallèlement ou perpendiculairement).
+            J'ai beaucoup appris grâce à ce jeu, notamment sur le fonctionnement des jeux vidéo, mais aussi sur la conception et l'héritage.
         </p>
         HTML,
 

@@ -4,7 +4,7 @@
 return [
     'titre'  => 'Party on the Deathfloor',
     'ordre'  => 4,
-    'resume' => 'Jeu réalisé pendant une game jam sur le thème des clicks',
+    'resume' => 'Jeu réalisé pendant une game jam sur le thème des clics.',
 
     'type'          => 'Événement',   // 'academique', 'personnel', 'professionnel' ou 'evenement'
     'cadre'         => 'Code Game jam 2026',   // nom de la jam (ex. Game Jam IUT 2025)
@@ -21,12 +21,12 @@ return [
 
     'contexte'  => <<<'HTML'
     <p> 
-        Thème imposé étaint "fête des clicks", on est donc parti sur un jeu uniquement à la souris où on devait cliquer sur des personnages supect dans une boite de nuit.',   // thème imposé, contraintes, durée de la jam...
+        Le thème imposé était « fête des clics » : nous sommes donc partis sur un jeu uniquement à la souris, où il faut cliquer sur des personnages suspects dans une boîte de nuit.
     </p>
     HTML,
     'methodes'  => <<<'HTML'
         <p>
-            Nous avons utilisé une division du travail où j\'étais le chef de projet et j\'ai donc organisé le travail de l\'équipe. Nous avons utilisé Git pour le versionning.
+            Nous nous sommes réparti le travail : j'étais chef de projet, j'ai donc organisé le travail de l'équipe. Nous avons utilisé Git pour le versionnage.
         </p>
     HTML,
     'resultats' => <<<'HTML'
@@ -51,10 +51,10 @@ return [
         ],
     ],
 
-    'contribution' => 'j\'ai contribué en tant que chef de projet et développeur, en organisant le travail de l\'équipe et en veillant à ce que le projet soit livré dans les délais et en développant les fonctionnalités principales.',   // à remplir si le jeu a été fait en équipe
+    'contribution' => 'J\'ai contribué en tant que chef de projet et développeur : j\'ai organisé le travail de l\'équipe, veillé à ce que le projet soit livré dans les délais et développé les fonctionnalités principales.',   // à remplir si le jeu a été fait en équipe
 
     'apprentissages' => [
-        'techniques' => 'J\'ai appris à utiliser Godot pour développer un jeu, ainsi qu\'à merge rapidement les modifications de mon équipe.',
+        'techniques' => 'J\'ai appris à utiliser Godot pour développer un jeu, ainsi qu\'à fusionner (merge) rapidement les modifications de mon équipe.',
         'humains'    => 'J\'ai appris à travailler en équipe et à communiquer efficacement avec mes collègues.',
     ],
 ];

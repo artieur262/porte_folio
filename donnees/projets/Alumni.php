@@ -11,9 +11,9 @@ return [
 
     // ---- Informations clés ----
     'type'          => 'academique',    // 'academique', 'personnel', 'professionnel' ou 'evenement'
-    'cadre'         => 'academique (SAÉ 3)',      // SAÉ, game jam, Nuit de l'info, stage...
+    'cadre'         => 'Académique (SAÉ 3)',     // SAÉ, game jam, Nuit de l'info, stage...
     'statut'        => 'Terminé',       // Terminé, En cours, Prototype...
-    'periode'       => 'Oct 2026 – jun 2027',
+    'periode'       => 'Oct. 2026 – juin 2027',
     'duree'         => '4 mois',
     'taille_equipe' => 5,
     'technos'       => ['PHP', 'HTML', "CSS", 'JavaScript', 'SQL',  'Git'],  // liste des technologies utilisées
@@ -32,7 +32,7 @@ return [
 
     // ---- Méthodes de travail : organisation, outils, étapes ----
     'methodes' => <<<'HTML'
-        <p>Notre approche a été de suivre une méthode agile (SCRUM), en utilisant Trello pour la gestion des tâches et Git pour le contrôle de version.
+        <p>Notre approche a été de suivre une méthode agile (Scrum), en utilisant Trello pour la gestion des tâches et Git pour le contrôle de version.
             Nous avons divisé le projet en sprints de deux semaines, avec des réunions quotidiennes pour suivre l'avancement et ajuster les priorités.
 
         </p>
@@ -40,8 +40,8 @@ return [
 
     // ---- Résultats obtenus ----
     'resultats' => <<<'HTML'
-        <p>Le projet n'est pas encore terminé, mais à ce jour, nous avons fait des progrès significatifs.
-            À ce jour, nous avons mis en place une page de connexion, une page d'inscription, une page de profil et des gestions des alumnis pour les administrateurs.
+        <p>Le projet n'est pas encore terminé, mais nous avons déjà fait des progrès significatifs :
+            nous avons mis en place une page de connexion, une page d'inscription, une page de profil et la gestion des alumni pour les administrateurs.
         </p>
         HTML,
 
@@ -75,14 +75,14 @@ return [
     // ---- Contribution personnelle (obligatoire pour un projet en équipe) ----
     'contribution' => <<<'HTML'
         <ul>
-            <li>la conception de la base de données</li>
+            <li>La conception de la base de données.</li>
         </ul>
         HTML,
 
     // ---- Bilan : apprentissages techniques et humains ----
     'apprentissages' => [
         'techniques' => <<<'HTML'
-            <p>Comment s'organisé dans un projet avec d'autres personnes.</p>
+            <p>Comment s'organiser dans un projet avec d'autres personnes.</p>
             HTML,
         'humains' => <<<'HTML'
             <p>Les compétences en travail en équipe et en communication.</p>

@@ -9,8 +9,8 @@ return [
     'type'          => 'personnel',
     'cadre'         => 'personnel',
     'statut'        => 'En cours',
-    'periode'       => 'debut 2027',
-    'duree'         => 'inconnue',
+    'periode'       => 'Début 2027',
+    'duree'         => 'Inconnue',
     'taille_equipe' => 'seul',
     'technos'       => ['C#', 'MonoGame',  'Git'],
 
@@ -19,32 +19,29 @@ return [
 
     'contexte' => <<<'HTML'
         <p>
-            dyslexie est un projet qui a pour but de créer un simulateur de dyslexie.
-            il permettra aux joueurs de comprendre les difficultés rencontrées par les personnes dyslexiques. 
-            le projet vient juste de démarrer.
+            Dyslexinator est un projet qui a pour but de créer un simulateur de dyslexie.
+            Il permettra aux joueurs de comprendre les difficultés rencontrées par les personnes dyslexiques.
+            Le projet vient juste de démarrer.
         </p>
         <p>
-            l'objectif est de créer un simulateur qui permettra aux utilisateurs de comprendre les
-            difficultés rencontrées par les personnes dyslexiques.
-            le simulateur utilisera des techniques interactives pour reproduire les effets de la
+            Le simulateur utilisera des techniques interactives pour reproduire les effets de la
             dyslexie sur la lecture et l'écriture, offrant ainsi une expérience immersive et éducative.
-            il aura aussi un coté ludique et une évolution du niveau de difficulté justifiée par l'histoire du jeu.
+            Il aura aussi un côté ludique, avec un niveau de difficulté qui évolue au fil de l'histoire du jeu.
         </p>
         HTML,
 
     'methodes' => <<<'HTML'
         <p>
-            langage utilisé est le c# et avec monogame.
-            J'utilise ce langage pour élagir mes compétences en programmation et avoir un langage que
-            je métrise en plus
+            Le projet est développé en C# avec MonoGame.
+            J'ai choisi ce langage pour élargir mes compétences en programmation et maîtriser
+            un langage de plus.
         </p>
         HTML,
 
     'resultats' => <<<'HTML'
         <p>
-            elle aura des mécaniques variées comme la lecture de textes mélangés, des lettres inversées,
-            une gestion de l'énergie, une possibilité de se concentrer sur certain mots en contre partie de l'énergie.
-            plus 
+            Le jeu aura des mécaniques variées : lecture de textes mélangés, lettres inversées,
+            gestion de l'énergie, et possibilité de se concentrer sur certains mots en contrepartie de cette énergie.
         </p>
         HTML,
 
@@ -66,6 +63,6 @@ return [
     ],
 
     'apprentissages' => [
-        'techniques' => 'c# et monogame, gestion de projet, conception de jeux interactifs',
+        'techniques' => 'C# et MonoGame, gestion de projet, conception de jeux interactifs.',
     ],
 ];
