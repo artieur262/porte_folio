@@ -41,15 +41,15 @@
         // ---- Résultats obtenus ----
         'resultats' => <<<'HTML'
         <p>
-            nous avons rencontré plusieurs difficultés, notamment des problèmes de framework boster à l'IA rempli de bugs, on a donc du changer de framework pour un autre plus stable, ce qui nous a fait perdre beaucoup de temps. Malgré cela, nous avons réussi à terminer le projet dans les temps impartis et à obtenir un résultat fonctionnel.
+            Nous avons rencontré plusieurs difficultés, notamment des problèmes de framework boster à l'IA rempli de bugs, on a donc du changer de framework pour un autre plus stable, ce qui nous a fait perdre beaucoup de temps. Malgré cela, nous avons réussi à terminer le projet dans les temps impartis et à obtenir un résultat fonctionnel.
         </p>
         HTML,
 
         // ---- Preuves : captures, GIF, vidéos (mp4/webm) commentés ----
         // Ajoute 'pleine_largeur' => true à une preuve pour qu'elle prenne toute la largeur.
         'preuves' => [
-            ['fichier' => 'images/projets/musee_souvenirs_futur/capture1.png', 'legende' => 'Ce que montre la capture.'],
-            ['fichier' => 'images/projets/musee_souvenirs_futur/demo.mp4',     'legende' => 'Vidéo de démonstration.'],
+            ['fichier' => 'images/projets/musee_souvenirs_futur/capture1.png', 'legende' => 'Ce que montre la capture.', 'pleine_largeur' => true],
+            // ['fichier' => 'images/projets/musee_souvenirs_futur/demo.mp4',     'legende' => 'Vidéo de démonstration.'],
         ],
 
         // ---- Compétences du BUT (clés et AC : voir donnees/competences.php) ----

@@ -23,8 +23,9 @@ return [
     'contexte' => <<<'HTML'
         <p>
             hypermension est un prototype qui propose une expérience immersive en 3d dans un seul plan 2d.
-            il est proposer sous la forme d'un jeu de puzle ou le joueur doit résoudre des énigmes pour
+            il est proposé sous la forme d'un jeu de puzzle où le joueur doit résoudre des énigmes pour
             progresser dans le jeu.
+
         </p>
         HTML,
 

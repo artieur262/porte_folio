@@ -67,6 +67,12 @@ function traiterFormulaireContact(array $post): array
         return $resultat;
     }
     $config = require $fichierConfig;
+    if (empty($config['utilisateur']) || empty($config['mot_de_passe']) || empty($config['destinataire'])) {
+        error_log('Formulaire de contact : compte d\'envoi non rempli dans config/mail.php.');
+        $resultat['erreurs'][] = 'L\'envoi de messages n\'est pas encore configuré. Écris-moi directement par e-mail.';
+        return $resultat;
+    }
+    $config['expediteur'] = $config['expediteur'] ?: $config['utilisateur'];
     require_once __DIR__ . '/vendor/autoload.php';
 
     $mail = new PHPMailer(true);

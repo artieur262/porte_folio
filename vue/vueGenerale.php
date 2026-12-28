@@ -1,5 +1,6 @@
 <?php
 // Gabarit commun. Ces variables sont définies dans main.php avant l'inclusion :
+
 /** @var string $titre Titre de la page */
 /** @var string $page  Page demandée (accueil, projets, projet...) */
 /** @var string $vue   Fichier de la vue à afficher */
@@ -27,7 +28,7 @@ $projetActuel = $nomProjet ?? null;   // projet affiché, s'il y en a un
 
 <body>
     <header>
-        <a href="main.php" class="logo">Mon Portfolio</a>
+        <a href="main.php" class="logo">Portfolio : RAGUIN Matéo</a>
         <nav>
             <ul>
                 <li><a href="main.php?page=accueil" <?= $page === 'accueil' ? 'aria-current="page"' : '' ?>>Accueil</a></li>
@@ -63,7 +64,7 @@ $projetActuel = $nomProjet ?? null;   // projet affiché, s'il y en a un
             <ul class="footer-contact">
                 <?php foreach ($liensContact as [$libelle, $url, $texte]): ?>
                     <li>
-                        <a class="footer-lien" href="<?= e($url) ?>" title="<?= str_starts_with($url, 'mailto:') ? 'Cliquer pour copier : ' : '' ?><?= e($texte) ?>" <?=str_starts_with($url, 'http') ? 'target="_blank" rel="noopener"' : '' ?>>
+                        <a class="footer-lien" href="<?= e($url) ?>" title="<?= str_starts_with($url, 'mailto:') ? 'Cliquer pour copier : ' : '' ?><?= e($texte) ?>" <?= str_starts_with($url, 'http') ? 'target="_blank" rel="noopener"' : '' ?>>
                             <?= iconeContact($libelle) ?>
                             <span><?= e($libelle) ?></span>
                         </a>
