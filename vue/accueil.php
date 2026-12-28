@@ -11,7 +11,9 @@
 
 <section id="qui-suis-je">
     <h2>Qui suis-je ?</h2>
-    <p>J'aime apprendre de nouvelles technologies et de nouveaux langages de programmation.</p>
+    <p>Je me suis orienté vers les études d'informatique, un domaine qui m'intéresse particulièrement et dans lequel j'aime apprendre, expérimenter et relever de nouveaux défis.
+        Curieux de nature, j'aime approfondir de nouveaux sujets, comprendre comment les choses fonctionnent et développer mes compétences.
+        J'apprécie également les échanges, le travail en équipe et les projets collectifs.</p>
 </section>
 
 <section id="parcours">
