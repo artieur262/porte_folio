@@ -67,9 +67,9 @@
         // ---- Contribution personnelle (obligatoire pour un projet en équipe) ----
         // Laisse '' (vide) pour un projet fait seul : la section disparaîtra de la page.
         'contribution' => <<<'HTML'
-        <ul>
-            <li>Ce que j'ai fait moi-même.</li>
-        </ul>
+        <p>
+            j'ai participé à l'intégration et à l'animation de la mascotte (Xut).
+        </p>
         HTML,
 
         // ---- Bilan : apprentissages techniques et humains ----

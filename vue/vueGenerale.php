@@ -15,6 +15,12 @@ $projetActuel = $nomProjet ?? null;   // projet affiché, s'il y en a un
     <title><?= htmlspecialchars($titre) ?> | Mon Portfolio</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/projets.css">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <?php if ($page === 'accueil'): ?>
+        <!-- Mascotte : seulement sur la page d'accueil -->
+        <link rel="stylesheet" href="css/mascotte.css">
+        <script src="js/mascotte.js" data-images="images/mascotte"></script>
+    <?php endif; ?>
 </head>
 
 <body>
