@@ -55,6 +55,20 @@ function liensContact(array $contact): array
     return $liens;
 }
 
+/** Petite icône SVG pour un lien de contact (dessins simples, couleur = celle du texte). */
+function iconeContact(string $libelle): string
+{
+    $traits = [
+        'E-mail'   => '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+        'LinkedIn' => '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-7M12 13a3 3 0 0 1 6 0v4"/>',
+        'GitHub'   => '<path d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/>',
+        'itch.io'  => '<path d="M4 9 6 4h12l2 5M4 9v1a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0V9M4 9h16M6 12.5V20h12v-7.5"/><path d="M10 16h4M12 14v4"/>',
+    ];
+    $dessin = $traits[$libelle] ?? '<circle cx="12" cy="12" r="9"/>';
+    return '<svg class="icone" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" '
+        . 'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . $dessin . '</svg>';
+}
+
 /** Lien vers la page d'un projet. */
 function lienProjet(string $nom): string
 {

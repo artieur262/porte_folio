@@ -62,8 +62,10 @@ $projetActuel = $nomProjet ?? null;   // projet affiché, s'il y en a un
             <ul class="footer-contact">
                 <?php foreach ($liensContact as [$libelle, $url, $texte]): ?>
                     <li>
-                        <span><?= e($libelle) ?></span>
-                        <a href="<?= e($url) ?>" <?= str_starts_with($url, 'http') ? 'target="_blank" rel="noopener"' : '' ?>><?= e($texte) ?></a>
+                        <a class="footer-lien" href="<?= e($url) ?>" title="<?= e($texte) ?>" <?= str_starts_with($url, 'http') ? 'target="_blank" rel="noopener"' : '' ?>>
+                            <?= iconeContact($libelle) ?>
+                            <span><?= e($libelle) ?></span>
+                        </a>
                     </li>
                 <?php endforeach; ?>
             </ul>

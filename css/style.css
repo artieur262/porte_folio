@@ -371,6 +371,46 @@ textarea {
     resize: vertical;
 }
 
+/* Messages après l'envoi du formulaire */
+.alerte {
+    max-width: 560px;
+    margin: 0 0 1.25rem;
+    padding: 0.9rem 1.1rem;
+    border-radius: var(--rayon);
+    border: 1px solid;
+}
+
+.alerte ul {
+    margin: 0;
+    padding-left: 1.2rem;
+}
+
+.alerte-succes {
+    border-color: #a5d6a7;
+    background: #e8f5e9;
+    color: #1b5e20;
+}
+
+.alerte-erreur {
+    border-color: #ef9a9a;
+    background: #ffebee;
+    color: #b71c1c;
+}
+
+@media (prefers-color-scheme: dark) {
+    .alerte-succes { border-color: #2e7d32; background: #1b3a24; color: #a5d6a7; }
+    .alerte-erreur { border-color: #c62828; background: #3a1b1b; color: #ef9a9a; }
+}
+
+/* Champ piège pour les robots : hors de l'écran */
+.champ-piege {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
 button {
     align-self: flex-start;
     margin-top: 1rem;
@@ -407,22 +447,41 @@ body > footer p {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 0.5rem 2rem;
-    margin: 0 0 1rem;
+    gap: 0.6rem;
+    margin: 0 0 1.25rem;
     padding: 0;
     list-style: none;
 }
 
-.footer-contact span {
-    margin-right: 0.4rem;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
+/* Chaque lien est un bouton arrondi avec une icône */
+.footer-lien {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--bordure);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--texte);
+    font-weight: 500;
+    transition: border-color 0.2s, color 0.2s, background 0.2s, transform 0.2s;
 }
 
-.footer-contact a {
-    font-weight: 500;
+.footer-lien .icone {
+    flex-shrink: 0;
+    color: var(--accent);
+}
+
+.footer-lien:hover {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    transform: translateY(-2px);
+}
+
+.footer-lien:hover .icone {
+    color: #fff;
 }
 
 /* ---------- Petits écrans ---------- */

@@ -40,7 +40,7 @@ return [
 
     // ---- Résultats obtenus ----
     'resultats' => <<<'HTML'
-        <p>Ce qui fonctionne à la fin du projet.</p>
+        <p>Le projet n'est pas encore terminé, mais à ce jour, nous avons fait des progrès significatifs.</p>
         HTML,
 
     // ---- Preuves : captures, GIF, vidéos (mp4/webm) commentés ----

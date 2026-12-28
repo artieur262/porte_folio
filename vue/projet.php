@@ -1,5 +1,6 @@
 <?php
 // Page complète d'un projet. Ces variables sont définies dans main.php avant l'inclusion :
+
 /** @var array  $projet      Données du projet affiché */
 /** @var string $nomProjet   Nom du fichier du projet (ex. hypermension) */
 /** @var array  $projets     Tous les projets */
@@ -13,7 +14,7 @@ $aContribution = trim($p['contribution'] ?? '') !== '';
 $sommaire = [
     'contexte'    => 'Contexte',
     'methodes'    => 'Méthodes de travail',
-    'resultats'   => 'Résultats et preuves',
+    'resultats'   => 'Résultats',
     'competences' => 'Compétences travaillées',
 ];
 if ($aContribution) {
@@ -70,10 +71,22 @@ $suivant   = $noms[$position + 1] ?? null;
 
     <!-- ===== Informations clés ===== -->
     <dl class="fiche-infos">
-        <div><dt>Cadre</dt><dd><?= info($p['cadre'] ?? null) ?></dd></div>
-        <div><dt>Période</dt><dd><?= info($p['periode'] ?? null) ?></dd></div>
-        <div><dt>Durée</dt><dd><?= info($p['duree'] ?? null) ?></dd></div>
-        <div><dt>Équipe</dt><dd><?= info(texteEquipe($p['taille_equipe'] ?? null)) ?></dd></div>
+        <div>
+            <dt>Cadre</dt>
+            <dd><?= info($p['cadre'] ?? null) ?></dd>
+        </div>
+        <div>
+            <dt>Période</dt>
+            <dd><?= info($p['periode'] ?? null) ?></dd>
+        </div>
+        <div>
+            <dt>Durée</dt>
+            <dd><?= info($p['duree'] ?? null) ?></dd>
+        </div>
+        <div>
+            <dt>Équipe</dt>
+            <dd><?= info(texteEquipe($p['taille_equipe'] ?? null)) ?></dd>
+        </div>
         <div>
             <dt>Technologies</dt>
             <dd>
@@ -136,7 +149,8 @@ $suivant   = $noms[$position + 1] ?? null;
                 <?php if (!empty($p['competences'])): ?>
                     <div class="competences">
                         <?php foreach ($p['competences'] as $cle => $travail): ?>
-                            <?php if (!isset($competences[$cle])) continue; $c = $competences[$cle]; ?>
+                            <?php if (!isset($competences[$cle])) continue;
+                            $c = $competences[$cle]; ?>
                             <div class="competence" style="--couleur: <?= e($c['couleur']) ?>">
                                 <header>
                                     <span class="competence-nom"><?= e($c['nom']) ?></span>
@@ -174,7 +188,8 @@ $suivant   = $noms[$position + 1] ?? null;
                         <h3>Apprentissages techniques</h3>
                         <?= contenu($p['apprentissages']['techniques'] ?? '') ?>
                     </div>
-                    <?php // Affiché seulement si le champ 'humains' existe dans le projet ?>
+                    <?php // Affiché seulement si le champ 'humains' existe dans le projet 
+                    ?>
                     <?php if (array_key_exists('humains', $p['apprentissages'] ?? [])): ?>
                         <div>
                             <h3>Apprentissages humains</h3>

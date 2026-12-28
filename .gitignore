@@ -1,0 +1,5 @@
+# Configuration des mails : contient un mot de passe
+config/mail.php
+
+# Bibliothèques installées par Composer (composer install pour les récupérer)
+vendor/
