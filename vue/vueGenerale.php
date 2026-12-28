@@ -19,10 +19,17 @@ $projetActuel = $nomProjet ?? null;   // projet affiché, s'il y en a un
     <link rel="stylesheet" href="<?= version('css/projets.css') ?>">
     <link rel="icon" type="image/x-icon" href="favicon.ico">
     <script src="<?= version('js/copier-email.js') ?>" defer></script>
-    <?php if ($page === 'accueil'): ?>
-        <!-- Mascotte : seulement sur la page d'accueil -->
+    <?php
+    // Mascotte : accueil, contact, et projets qui ont 'mascotte' => true (le Musée des Souvenirs du Futur)
+    $pageMascotte = match (true) {
+        in_array($page, ['accueil', 'contact'], true)    => $page,
+        $page === 'projet' && !empty($projet['mascotte']) => 'musee',
+        default                                          => null,
+    };
+    ?>
+    <?php if ($pageMascotte): ?>
         <link rel="stylesheet" href="<?= version('css/mascotte.css') ?>">
-        <script src="<?= version('js/mascotte.js') ?>" data-images="images/mascotte"></script>
+        <script src="<?= version('js/mascotte.js') ?>" data-images="images/mascotte" data-page="<?= $pageMascotte ?>"></script>
     <?php endif; ?>
 </head>
 

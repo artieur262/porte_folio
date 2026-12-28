@@ -7,6 +7,7 @@
     return [
         'titre'  => 'Musée des Souvenirs du Futur',                     // titre du projet
         'ordre'  => 6,                     // position dans la liste (1 = en premier)
+        'mascotte' => true,                // affiche la mascotte Xut sur la page de ce projet
         'resume' => 'Une phrase qui décrit le projet.',
 
         // ---- Informations clés ----

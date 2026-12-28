@@ -19,9 +19,9 @@ return [
         ['texte' => 'Jouer sur itch.io', 'url' => 'https://artieur262n2.itch.io/party-on-the-deathfloor'],
     ],
 
-    'contexte'  => '',   // thème imposé, contraintes, durée de la jam...
-    'methodes'  => '',
-    'resultats' => '',
+    'contexte'  => 'Thème imposé étaint "fête des clicks", on est donc parti sur un jeu uniquement à la souris où on devait cliquer sur des personnages supect dans une boite de nuit.',   // thème imposé, contraintes, durée de la jam...
+    'methodes'  => 'Nous avons utilisé une division du travail où j\'étais le chef de projet et j\'ai donc organisé le travail de l\'équipe. Nous avons utilisé Git pour le versionning.',
+    'resultats' => 'Nous avons réussi à créer un jeu jouable et amusant en seulement 36 heures, en respectant le thème imposé et en travaillant efficacement en équipe.',
 
     'preuves' => [
         ['fichier' => 'images/projets/party_on_the_deathfloor/capture1.png', 'legende' => 'Capture du jeu.'],
@@ -39,10 +39,10 @@ return [
         ],
     ],
 
-    'contribution' => '',   // à remplir si le jeu a été fait en équipe
+    'contribution' => 'j\'ai contribué en tant que chef de projet et développeur, en organisant le travail de l\'équipe et en veillant à ce que le projet soit livré dans les délais et en développant les fonctionnalités principales.',   // à remplir si le jeu a été fait en équipe
 
     'apprentissages' => [
-        'techniques' => '',
-        'humains'    => '',
+        'techniques' => 'J\'ai appris à utiliser Godot pour développer un jeu, ainsi qu\'à merge rapidement les modifications de mon équipe.',
+        'humains'    => 'J\'ai appris à travailler en équipe et à communiquer efficacement avec mes collègues.',
     ],
 ];

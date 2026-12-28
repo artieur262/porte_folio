@@ -1,19 +1,42 @@
-// Mascotte de la page d'accueil.
+// Mascotte Xut : page d'accueil, page Contact et page du projet Musée des Souvenirs du Futur.
 // Version JavaScript (sans build) de ts/mascot/mascot.ts : mêmes images, mêmes animations
 // (tête qui se penche, tremblement, bulle), sans les événements propres au jeu du musée.
 
 class Mascotte {
-    /** Messages courts : messageOpen('aide') affiche le texte correspondant. */
-    static messagedico = {
-        bienvenue: 'Bienvenue sur mon portfolio !',
-        aide: 'Je suis là pour t’aider !',
-        projets: 'Va voir mes projets dans le menu « Projets » !',
-        contact: 'Une question ? Passe par la page Contact.',
-        parcours: 'Mon parcours est juste en dessous, fais défiler la page !',
+    /**
+     * Messages de chaque page (la page est donnée par data-page sur la balise <script>).
+     * 'bienvenue' s'affiche à l'arrivée ; les autres au hasard quand on clique sur la mascotte.
+     */
+    static messagesParPage = {
+        accueil: {
+            bienvenue: 'Bienvenue sur le portfolio de Matéo !',
+            projets: 'Va voir ses projets dans le menu « Projets » !',
+            parcours: 'Son parcours est juste en dessous, fais défiler la page !',
+            cv: 'Tu peux télécharger son CV avec le bouton en haut de la page.',
+            contact: 'Une question ? Passe par la page Contact.',
+        },
+        contact: {
+            bienvenue: 'Clique sur l’adresse e-mail pour la copier !',
+            reseaux: 'Tu peux aussi le retrouver sur LinkedIn, GitHub ou itch.io.',
+            jeux: 'Ses jeux de game jam sont jouables sur itch.io.',
+            copie: 'Pas besoin de logiciel de messagerie : l’adresse se copie toute seule.',
+        },
+        musee: {
+            bienvenue: 'Salut, moi c’est Xut, la mascotte du Musée des Souvenirs du Futur !',
+            aide: 'Dans le jeu, je guidais les visiteurs à travers le musée.',
+            animation: 'Mon créateur m’a intégré et animé pendant la Nuit de l’info.',
+            clic: 'Clique encore, j’aime bien bouger la tête !',
+            resultats: 'Regarde les captures du jeu dans « Résultats » !',
+        },
     };
 
-    /** Messages affichés au hasard quand on clique sur la mascotte. */
-    static messagesClic = ['projets', 'parcours', 'contact', 'aide'];
+    /** Messages de la page actuelle (choisis au démarrage, voir en bas du fichier). */
+    static messagedico = {};
+
+    /** Messages affichés au hasard quand on clique sur la mascotte : tous sauf 'bienvenue'. */
+    static get messagesClic() {
+        return Object.keys(Mascotte.messagedico).filter((cle) => cle !== 'bienvenue');
+    }
 
     /** Mouvement de tête : [image, durée en ms]. 0 = normale, 1 = penchée, 2 = smear (transition). */
     static tiltSequence = [[2, 90], [1, 1200], [2, 90], [0, 0]];
@@ -152,6 +175,8 @@ class Mascotte {
 
 // Démarrage : le dossier des images est donné par l'attribut data-images de la balise <script>.
 const dossierMascotte = document.currentScript?.dataset.images ?? 'images/mascotte';
+const pageMascotte = document.currentScript?.dataset.page ?? 'accueil';
+Mascotte.messagedico = Mascotte.messagesParPage[pageMascotte] ?? Mascotte.messagesParPage.accueil;
 window.addEventListener('DOMContentLoaded', () => {
     const mascotte = new Mascotte(dossierMascotte);
     setTimeout(() => mascotte.messageOpen('bienvenue', 4000), 800);

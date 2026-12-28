@@ -55,10 +55,23 @@ function liensContact(array $contact): array
     return $liens;
 }
 
+/** Vrai si le CV indiqué dans donnees/contact.php existe. */
+function cvDisponible(array $contact): bool
+{
+    return !empty($contact['cv']) && is_file(__DIR__ . '/' . $contact['cv']);
+}
+
+/** Adresse d'un fichier du site dont le nom a des espaces ou des accents (ex. le CV). */
+function lienFichier(string $chemin): string
+{
+    return e(implode('/', array_map('rawurlencode', explode('/', $chemin))));
+}
+
 /** Petite icône SVG pour un lien de contact (dessins simples, couleur = celle du texte). */
 function iconeContact(string $libelle): string
 {
     $traits = [
+        'CV'       => '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9.5 14.5 12 17l2.5-2.5"/>',
         'E-mail'   => '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
         'LinkedIn' => '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-7M12 13a3 3 0 0 1 6 0v4"/>',
         'GitHub'   => '<path d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/>',

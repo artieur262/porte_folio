@@ -234,19 +234,40 @@ main > section {
     color: var(--texte-doux);
 }
 
-#presentation > a {
-    display: inline-block;
+.boutons-presentation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
     margin-top: 0.5rem;
-    padding: 0.75rem 1.5rem;
-    border-radius: var(--rayon);
-    background: var(--accent);
-    color: #fff;
-    font-weight: 600;
-    transition: background 0.2s, transform 0.2s;
 }
 
-#presentation > a:hover {
+.bouton-principal,
+.bouton-secondaire {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border: 2px solid var(--accent);
+    border-radius: var(--rayon);
+    font-weight: 600;
+    transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+
+.bouton-principal {
+    background: var(--accent);
+    color: #fff;
+}
+
+/* CV : même forme, mais en contour pour ne pas concurrencer « Voir mes projets » */
+.bouton-secondaire {
+    background: transparent;
+    color: var(--accent);
+}
+
+.bouton-principal:hover,
+.bouton-secondaire:hover {
     background: var(--accent-fonce);
+    border-color: var(--accent-fonce);
     color: #fff;
     text-decoration: none;
     transform: translateY(-2px);
@@ -329,14 +350,111 @@ main > section {
 }
 
 /* ---------- Contact ---------- */
-#coordonnees ul {
+.entete-contact p {
+    font-size: 1.15rem;
+}
+
+/* Une carte par moyen de contact ; toute la carte est cliquable */
+.cartes-contact {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1.25rem;
+    margin: 0;
     padding: 0;
     list-style: none;
 }
 
-#coordonnees li {
-    padding: 0.6rem 0;
-    border-bottom: 1px solid var(--bordure);
+.carte-contact {
+    --couleur-carte: var(--accent);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    border: 1px solid var(--bordure);
+    border-top: 4px solid var(--couleur-carte);
+    border-radius: var(--rayon);
+    background: var(--surface);
+    box-shadow: var(--ombre);
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+/* Couleur de chaque service */
+.carte-linkedin { --couleur-carte: #0a66c2; }
+.carte-github   { --couleur-carte: #6e5494; }
+.carte-itchio   { --couleur-carte: #fa5c5c; }
+.carte-cv       { --couleur-carte: #2e9d6b; }
+
+.carte-contact:hover,
+.carte-contact:focus-within {
+    transform: translateY(-4px);
+    border-color: var(--couleur-carte);
+    box-shadow: var(--ombre-survol);
+}
+
+.carte-contact-icone {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    margin-bottom: 1rem;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--couleur-carte) 14%, transparent);
+    color: var(--couleur-carte);
+}
+
+.carte-contact-icone .icone {
+    width: 1.5rem;
+    height: 1.5rem;
+}
+
+.carte-contact h2 {
+    margin: 0 0 0.25rem;
+    font-size: 1.25rem;
+}
+
+.carte-contact p {
+    margin: 0 0 1rem;
+    color: var(--texte-doux);
+}
+
+.carte-contact a {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.3rem;
+    color: var(--texte);
+}
+
+/* Le lien couvre toute la carte */
+.carte-contact a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--rayon);
+}
+
+.carte-contact a:hover {
+    text-decoration: none;
+}
+
+.carte-contact-adresse {
+    overflow-wrap: anywhere;
+    font-size: 0.9rem;
+    font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+    color: var(--texte-doux);
+}
+
+.carte-contact-action {
+    color: var(--couleur-carte);
+    font-weight: 600;
+}
+
+/* La carte E-mail est mise en avant : elle prend deux colonnes quand il y a la place */
+@media (min-width: 640px) {
+    .carte-email {
+        grid-column: span 2;
+    }
 }
 
 #formulaire-contact form {
