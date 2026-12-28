@@ -12,7 +12,6 @@ return [
     'periode'       => '',
     'duree'         => '',
     'taille_equipe' => null,
-    'role'          => '',
     'technos'       => [],
 
     'vignette' => 'images/projets/game_jam/vignette.png',

@@ -48,13 +48,35 @@ function info(?string $texte): string
     return ($texte ?? '') !== '' ? e($texte) : '<span class="a-completer-court">À compléter</span>';
 }
 
-/** Décrit la taille de l'équipe. */
-function texteEquipe(?int $taille): ?string
+/**
+ * Nombre de personnes dans l'équipe, à partir de ce qui est écrit dans le projet.
+ * Accepte un nombre (4), un nombre en texte ("4") ou "seul". Renvoie null si inconnu.
+ */
+function nombreMembres(mixed $taille): ?int
 {
-    if ($taille === null) {
-        return null;
+    if (is_int($taille)) {
+        return $taille;
     }
-    return $taille <= 1 ? 'Seul' : "Équipe de $taille personnes";
+    if (is_string($taille)) {
+        $taille = trim($taille);
+        if (ctype_digit($taille)) {
+            return (int) $taille;
+        }
+        if (in_array(mb_strtolower($taille), ['seul', 'seule', 'solo'], true)) {
+            return 1;
+        }
+    }
+    return null;
+}
+
+/** Décrit la taille de l'équipe ; un autre texte (ex. "Binôme") est affiché tel quel. */
+function texteEquipe(mixed $taille): ?string
+{
+    $nombre = nombreMembres($taille);
+    if ($nombre !== null) {
+        return $nombre <= 1 ? 'Seul' : "Équipe de $nombre personnes";
+    }
+    return is_string($taille) && trim($taille) !== '' ? trim($taille) : null;
 }
 
 /** Affiche une preuve (image, GIF ou vidéo) ou un emplacement vide si le fichier n'existe pas encore. */

@@ -12,7 +12,6 @@ return [
     'periode'       => '',
     'duree'         => '',
     'taille_equipe' => null,
-    'role'          => '',
     'technos'       => ['C#', 'MonoGame'],
 
     'vignette' => 'images/projets/dyslexinator/vignette.png',

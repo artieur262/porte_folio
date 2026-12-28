@@ -15,8 +15,7 @@ return [
     'statut'        => 'Terminé',       // Terminé, En cours, Prototype...
     'periode'       => 'Sept. – déc. 2025',
     'duree'         => '3 mois',
-    'taille_equipe' => 4,               // 1 = seul, null = pas encore renseigné
-    'role'          => 'Développeur back-end',
+    'taille_equipe' => 4,               // un nombre, ou "seul" ; null = pas encore renseigné
     'technos'       => ['PHP', 'MySQL', 'Git'],
 
     'vignette' => 'images/projets/mon_projet/vignette.png',   // image de la carte et de la bannière

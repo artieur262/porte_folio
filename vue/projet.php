@@ -6,7 +6,7 @@
 /** @var array  $competences Référentiel des compétences du BUT */
 $p = $projet;
 
-$enEquipe = ($p['taille_equipe'] ?? 0) > 1 || !empty(trim($p['contribution'] ?? ''));
+$enEquipe = (nombreMembres($p['taille_equipe'] ?? null) ?? 0) > 1 ||!empty(trim($p['contribution'] ?? ''));
 
 // Sommaire de la page
 $sommaire = [
@@ -73,7 +73,6 @@ $suivant   = $noms[$position + 1] ?? null;
         <div><dt>Période</dt><dd><?= info($p['periode'] ?? null) ?></dd></div>
         <div><dt>Durée</dt><dd><?= info($p['duree'] ?? null) ?></dd></div>
         <div><dt>Équipe</dt><dd><?= info(texteEquipe($p['taille_equipe'] ?? null)) ?></dd></div>
-        <div><dt>Mon rôle</dt><dd><?= info($p['role'] ?? null) ?></dd></div>
         <div>
             <dt>Technologies</dt>
             <dd>
