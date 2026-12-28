@@ -3,7 +3,7 @@
 
 return [
     'titre'  => 'Dyslexinator',
-    'ordre'  => 4,
+    'ordre'  => 6,
     'resume' => 'Simulateur de dyslexie interactif en C# avec MonoGame.',
 
     'type'          => 'personnel',
