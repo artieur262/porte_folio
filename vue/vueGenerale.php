@@ -4,6 +4,7 @@
 /** @var string $page  Page demandée (accueil, projets, projet...) */
 /** @var string $vue   Fichier de la vue à afficher */
 /** @var array  $projets Tous les projets, pour le sous-menu */
+/** @var array  $contact Coordonnées, pour le pied de page */
 $projetActuel = $nomProjet ?? null;   // projet affiché, s'il y en a un
 ?>
 <!DOCTYPE html>
@@ -56,7 +57,18 @@ $projetActuel = $nomProjet ?? null;   // projet affiché, s'il y en a un
     </main>
 
     <footer>
-        <p>&copy; <?= date('Y') ?> Mon Portfolio. Tous droits réservés.</p>
+        <?php $liensContact = liensContact($contact); ?>
+        <?php if ($liensContact): ?>
+            <ul class="footer-contact">
+                <?php foreach ($liensContact as [$libelle, $url, $texte]): ?>
+                    <li>
+                        <span><?= e($libelle) ?></span>
+                        <a href="<?= e($url) ?>" <?= str_starts_with($url, 'http') ? 'target="_blank" rel="noopener"' : '' ?>><?= e($texte) ?></a>
+                    </li>
+                <?php endforeach; ?>
+            </ul>
+        <?php endif; ?>
+        <p>&copy; <?= date('Y') ?> <?= e($contact['nom'] ?: 'Mon Portfolio') ?>. Tous droits réservés.</p>
     </footer>
 </body>
 

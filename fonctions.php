@@ -40,6 +40,21 @@ function e(?string $texte): string
     return htmlspecialchars($texte ?? '', ENT_QUOTES, 'UTF-8');
 }
 
+/** Liens de contact remplis : [libellé, adresse, texte affiché]. Les champs vides sont ignorés. */
+function liensContact(array $contact): array
+{
+    $liens = [];
+    if (!empty($contact['email'])) {
+        $liens[] = ['E-mail', 'mailto:' . $contact['email'], $contact['email']];
+    }
+    foreach (['linkedin' => 'LinkedIn', 'github' => 'GitHub', 'itchio' => 'itch.io'] as $cle => $libelle) {
+        if (!empty($contact[$cle])) {
+            $liens[] = [$libelle, $contact[$cle], preg_replace('#^https?://(www\.)?#', '', $contact[$cle])];
+        }
+    }
+    return $liens;
+}
+
 /** Lien vers la page d'un projet. */
 function lienProjet(string $nom): string
 {

@@ -1,12 +1,12 @@
+<?php /** @var array $contact Coordonnées (donnees/contact.php, chargé dans main.php) */ ?>
 <h1>Contact</h1>
 
 <section id="coordonnees">
     <h2>Me retrouver</h2>
     <ul>
-        <li>E-mail : <a href="mailto:adresse@exemple.fr">adresse@exemple.fr</a></li>
-        <li>GitHub : <a href="#">lien à compléter</a></li>
-        <li>LinkedIn : <a href="#">lien à compléter</a></li>
-        <li>itch.io : <a href="#">lien à compléter</a></li>
+        <?php foreach (liensContact($contact) as [$libelle, $url, $texte]): ?>
+            <li><?= e($libelle) ?> : <a href="<?= e($url) ?>" <?= str_starts_with($url, 'http') ? 'target="_blank" rel="noopener"' : '' ?>><?= e($texte) ?></a></li>
+        <?php endforeach; ?>
     </ul>
 </section>
 

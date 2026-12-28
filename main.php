@@ -6,6 +6,9 @@ require __DIR__ . '/fonctions.php';
 // Projets : un fichier par projet dans donnees/projets/ (voir donnees/projets/_modele.php)
 $projets = chargerProjets();
 
+// Coordonnées (pied de page et page Contact)
+$contact = require __DIR__ . '/donnees/contact.php';
+
 // Pages autorisées : clé = paramètre ?page=..., valeur = [titre, fichier de vue]
 $pages = [
     'accueil' => ['Accueil',  'vue/accueil.php'],
