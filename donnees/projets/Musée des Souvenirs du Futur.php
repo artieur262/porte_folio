@@ -53,14 +53,19 @@
         ],
 
         // ---- Compétences du BUT (clés et AC : voir donnees/competences.php) ----
+        // Proposition à relire et compléter avec tes propres exemples
         'competences' => [
             'realiser' => [
-                'ac'            => [1, 3],
-                'justification' => 'Comment ce projet prouve ces apprentissages critiques.',
+                'ac'            => [2, 3],
+                'justification' => 'J\'ai intégré et animé la mascotte Xut en TypeScript : elle réagit aux événements du jeu, et ses animations se coupent quand l\'utilisateur demande moins d\'animations dans son système (accessibilité).',
+            ],
+            'conduire' => [
+                'ac'            => [3],
+                'justification' => 'Le premier framework, généré avec l\'IA, était trop instable : nous avons évalué qu\'il ne permettait pas de finir dans les temps et nous en avons changé pour un framework plus fiable.',
             ],
             'collaborer' => [
                 'ac'            => [3],
-                'justification' => 'Exemple concret de travail en équipe.',
+                'justification' => 'Nous étions onze pendant 15 heures : il a fallu se répartir le travail et communiquer en continu (Git, Trello) pour rendre un résultat fonctionnel à temps.',
             ],
         ],
 

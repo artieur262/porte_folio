@@ -26,7 +26,21 @@ return [
         ['fichier' => 'images/projets/broken_chariot/capture1.png', 'legende' => 'Capture du jeu.'],
     ],
 
-    'competences' => [],
+    // Proposition à relire et compléter avec tes propres exemples
+    'competences' => [
+        'realiser' => [
+            'ac'            => [1],
+            'justification' => 'J\'ai programmé le jeu et conçu ses niveaux sous Godot en respectant les trois thèmes imposés (outils, véhicules, fantasy) et la limite de 48 heures.',
+        ],
+        'conduire' => [
+            'ac'            => [4],
+            'justification' => 'Nous avons organisé le travail avec un tableau Kanban et un sous-chef par pôle (code, design, son), ce qui nous a permis de suivre l\'avancement et de finir dans les temps.',
+        ],
+        'collaborer' => [
+            'ac'            => [3],
+            'justification' => 'À cinq, chacun avait un rôle clair : je m\'occupais de la programmation et du level design, en lien avec les pôles design et son.',
+        ],
+    ],
 
     'contribution' => 'je me suis chargé de la programmation et et du level design du jeu.',   // à remplir si le jeu a été fait en équipe
 

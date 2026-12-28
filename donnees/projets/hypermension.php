@@ -41,7 +41,18 @@ return [
         ['fichier' => 'images/projets/hypermension/capture1.png', 'legende' => 'Capture du changement de plan.', 'pleine_largeur' => true],
     ],
 
-    'competences' => ['Programmation', 'Design de jeu', 'UX/UI'],
+    // Savoir-faire (étiquettes) + compétences du BUT. Proposition à relire et compléter.
+    'competences' => [
+        'Programmation', 'Design de jeu', 'UX/UI',
+        'realiser' => [
+            'ac'            => [3],
+            'justification' => 'Projet suivi seul pendant trois ans : versionné avec Git, avec une V1 terminée et une V2 en cours, ce qui m\'a obligé à garder un code organisé et maintenable.',
+        ],
+        'optimiser' => [
+            'ac'            => [1],
+            'justification' => 'Le niveau est un monde en 3D affiché sur un seul plan 2D : j\'ai dû choisir une structure de données qui représente l\'espace en 3D et permet de passer d\'une face à l\'autre (xy, xz...).',
+        ],
+    ],
 
 
     'apprentissages' => [

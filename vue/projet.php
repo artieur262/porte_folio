@@ -146,11 +146,24 @@ $suivant   = $noms[$position + 1] ?? null;
 
             <section id="competences">
                 <h2>Compétences travaillées</h2>
-                <?php if (!empty($p['competences'])): ?>
+                <?php
+                // Dans 'competences', on peut mélanger :
+                //  - des savoir-faire en texte simple ('Programmation', 'UX/UI'...) → affichés en étiquettes
+                //  - des compétences du BUT ('realiser' => ['ac' => [...], 'justification' => '...']) → cartes colorées
+                $savoirFaire = array_filter($p['competences'] ?? [], 'is_string');
+                $competencesBut = array_filter($p['competences'] ?? [], fn($v, $k) => is_string($k) && isset($competences[$k]), ARRAY_FILTER_USE_BOTH);
+                ?>
+                <?php if ($savoirFaire): ?>
+                    <ul class="savoir-faire">
+                        <?php foreach ($savoirFaire as $sf): ?>
+                            <li><?= e($sf) ?></li>
+                        <?php endforeach; ?>
+                    </ul>
+                <?php endif; ?>
+                <?php if ($competencesBut): ?>
                     <div class="competences">
-                        <?php foreach ($p['competences'] as $cle => $travail): ?>
-                            <?php if (!isset($competences[$cle])) continue;
-                            $c = $competences[$cle]; ?>
+                        <?php foreach ($competencesBut as $cle => $travail): ?>
+                            <?php $c = $competences[$cle]; ?>
                             <div class="competence" style="--couleur: <?= e($c['couleur']) ?>">
                                 <header>
                                     <span class="competence-nom"><?= e($c['nom']) ?></span>
@@ -169,7 +182,7 @@ $suivant   = $noms[$position + 1] ?? null;
                             </div>
                         <?php endforeach; ?>
                     </div>
-                <?php else: ?>
+                <?php elseif (!$savoirFaire): ?>
                     <p class="a-completer">Compétences du BUT et apprentissages critiques (AC) à associer à ce projet.</p>
                 <?php endif; ?>
             </section>

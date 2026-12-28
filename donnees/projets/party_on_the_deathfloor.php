@@ -27,7 +27,17 @@ return [
         ['fichier' => 'images/projets/party_on_the_deathfloor/capture1.png', 'legende' => 'Capture du jeu.'],
     ],
 
-    'competences' => [],
+    // Proposition à relire et compléter avec tes propres exemples
+    'competences' => [
+        'realiser' => [
+            'ac'            => [1],
+            'justification' => 'Nous avons développé sous Godot un jeu jouable autour du thème imposé des clics, en seulement 36 heures.',
+        ],
+        'collaborer' => [
+            'ac'            => [3],
+            'justification' => 'À huit personnes, il a fallu bien communiquer et se répartir les tâches, avec Git pour mettre le travail en commun.',
+        ],
+    ],
 
     'contribution' => '',   // à remplir si le jeu a été fait en équipe
 

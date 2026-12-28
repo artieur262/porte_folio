@@ -52,14 +52,23 @@ return [
     ],
 
     // ---- Compétences du BUT (clés et AC : voir donnees/competences.php) ----
+    // Proposition à relire et compléter avec tes propres exemples
     'competences' => [
         'realiser' => [
             'ac'            => [1, 3],
-            'justification' => 'Comment ce projet prouve ces apprentissages critiques.',
+            'justification' => 'À partir de la demande du client, nous avons développé les fonctionnalités attendues : connexion, inscription, profil et gestion des alumni par les administrateurs, en PHP avec une structure de code partagée par toute l\'équipe.',
+        ],
+        'gerer' => [
+            'ac'            => [1],
+            'justification' => 'J\'ai conçu la base de données du site : les tables et leurs relations pour les comptes, les profils des alumni et l\'administration.',
+        ],
+        'conduire' => [
+            'ac'            => [4],
+            'justification' => 'Nous avons suivi la méthode Scrum : sprints de deux semaines, réunions quotidiennes et tâches suivies sur Trello.',
         ],
         'collaborer' => [
             'ac'            => [3],
-            'justification' => 'Exemple concret de travail en équipe.',
+            'justification' => 'Le projet s\'est fait à cinq : les réunions quotidiennes et Git nous ont permis de nous coordonner et de travailler en parallèle sans nous gêner.',
         ],
     ],
 

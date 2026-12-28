@@ -28,7 +28,18 @@ return [
         ['fichier' => 'images/projets/dream_of_melody/capture2.png', 'legende' => 'Capture du menu principal.', 'pleine_largeur' => true],
     ],
 
-    'competences' => ['Programmation', 'Design de jeu', 'UX/UI', 'Graphisme', 'Coloboration en équipe'],
+    // Savoir-faire (étiquettes) + compétences du BUT. Proposition à relire et compléter.
+    'competences' => [
+        'Programmation', 'Design de jeu', 'UX/UI', 'Graphisme', 'Collaboration en équipe',
+        'realiser' => [
+            'ac'            => [1, 2],
+            'justification' => 'Nous avons créé sous Godot un jeu complet sur le thème imposé de la musique en 36 heures, en soignant les menus et la prise en main du joueur (UX/UI).',
+        ],
+        'collaborer' => [
+            'ac'            => [3],
+            'justification' => 'Nous étions six : il a fallu se répartir le code, le graphisme et le design, et utiliser Git pour travailler ensemble.',
+        ],
+    ],
 
     'contribution' => '',   // à remplir si le jeu a été fait en équipe
 

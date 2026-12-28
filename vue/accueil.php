@@ -5,7 +5,7 @@
 ?>
 <section id="presentation">
     <h1>RAGUIN Matéo</h1>
-    <p>Étudiant en BUT Informatique (parcours RADV) à l'IUT de Montpellier-Sète.</p>
+    <p>Étudiant en BUT Informatique parcours RADV (Réalisation d'Applications et Développement Web) à l'IUT de Montpellier-Sète.</p>
     <a href="main.php?page=projets">Voir mes projets</a>
 </section>
 

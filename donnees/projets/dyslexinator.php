@@ -52,7 +52,18 @@ return [
         ['fichier' => 'images/projets/dyslexinator/capture1.png', 'legende' => 'Texte mélangé affiché par le simulateur.'],
     ],
 
-    'competences' => ['Programmation', 'Design de jeu', 'UX/UI'],
+    // Savoir-faire (étiquettes) + compétences du BUT. Proposition à relire et compléter.
+    'competences' => [
+        'Programmation', 'Design de jeu', 'UX/UI',
+        'realiser' => [
+            'ac'            => [1],
+            'justification' => 'À partir de l\'objectif du projet, faire ressentir les difficultés de lecture, j\'ai défini les mécaniques à programmer en C# avec MonoGame : textes mélangés, lettres inversées, gestion de l\'énergie et concentration sur certains mots.',
+        ],
+        'optimiser' => [
+            'ac'            => [4],
+            'justification' => 'Le simulateur a un but de sensibilisation : faire comprendre aux joueurs les difficultés rencontrées par les personnes dyslexiques.',
+        ],
+    ],
 
     'apprentissages' => [
         'techniques' => 'c# et monogame, gestion de projet, conception de jeux interactifs',
