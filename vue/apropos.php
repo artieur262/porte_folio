@@ -31,9 +31,11 @@
 <section id="competences">
     <h2>Compétences</h2>
     <ul>
-        <li>C#</li>
-        <li>MonoGame</li>
+        <li>Python</li>
+        <li>Java</li>
         <li>PHP</li>
         <li>HTML / CSS</li>
+        <li>Scrum</li>
+        <li>Git</li>
     </ul>
 </section>

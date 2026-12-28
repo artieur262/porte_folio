@@ -3,11 +3,11 @@
 
 return [
     'titre'  => 'Dyslexinator',
-    'ordre'  => 6,
+    'ordre'  => 7,
     'resume' => 'Simulateur de dyslexie interactif en C# avec MonoGame.',
 
     'type'          => 'personnel',
-    'cabdre'         => 'personnel',
+    'cadre'         => 'personnel',
     'statut'        => 'En cours',
     'periode'       => 'debut 2027',
     'duree'         => 'inconnue',

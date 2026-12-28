@@ -4,15 +4,15 @@
 return [
     'titre'  => 'Party on the Deathfloor',
     'ordre'  => 4,
-    'resume' => 'Jeu réalisé pendant une game jam.',
+    'resume' => 'Jeu réalisé pendant une game jam sur le thème des clicks',
 
     'type'          => 'Événement',   // 'academique', 'personnel', 'professionnel' ou 'evenement'
-    'cadre'         => 'Game jam',   // nom de la jam (ex. Game Jam IUT 2025)
+    'cadre'         => 'Code Game jam 2026',   // nom de la jam (ex. Game Jam IUT 2025)
     'statut'        => 'Terminé',
-    'periode'       => '',
-    'duree'         => '',     // ex. 48 h
-    'taille_equipe' => null,
-    'technos'       => [],
+    'periode'       => '2026',
+    'duree'         => '36 heures',     // ex. 48 h
+    'taille_equipe' => '8 personnes',
+    'technos'       => ['Godot', 'Git'],
 
     'vignette' => 'images/projets/party_on_the_deathfloor/vignette.png',
     'liens'    => [

@@ -4,15 +4,15 @@
 return [
     'titre'  => 'Dream of Melody',
     'ordre'  => 5,
-    'resume' => 'Jeu réalisé pendant une game jam.',
+    'resume' => 'Jeu réalisé pendant une game jam sur le thème de la musique.',
 
     'type'          => 'Événement',   // 'academique', 'personnel', 'professionnel' ou 'evenement'
-    'cadre'         => 'Game jam',   // nom de la jam (ex. Game Jam IUT 2025)
+    'cadre'         => 'Code Game jam 2025',   // nom de la jam (ex. Game Jam IUT 2025)
     'statut'        => 'Terminé',
-    'periode'       => '',
-    'duree'         => '',     // ex. 48 h
-    'taille_equipe' => null,
-    'technos'       => [],
+    'periode'       => '2025',
+    'duree'         => '36 heures',     // ex. 48 h
+    'taille_equipe' => '6 personnes',
+    'technos'       => ['Godot', 'Git'],
 
     'vignette' => 'images/projets/dream_of_melody/vignette.png',
     'liens'    => [
@@ -25,9 +25,10 @@ return [
 
     'preuves' => [
         ['fichier' => 'images/projets/dream_of_melody/capture1.png', 'legende' => 'Capture du jeu.'],
+        ['fichier' => 'images/projets/dream_of_melody/capture2.png', 'legende' => 'Capture du menu principal.', 'pleine_largeur' => true],
     ],
 
-    'competences' => [],
+    'competences' => ['Programmation', 'Design de jeu', 'UX/UI', 'Graphisme', 'Coloboration en équipe'],
 
     'contribution' => '',   // à remplir si le jeu a été fait en équipe
 
