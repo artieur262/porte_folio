@@ -61,7 +61,7 @@ $suivant   = $noms[$position + 1] ?? null;
 
     <!-- ===== Bannière ===== -->
     <figure class="fiche-banniere">
-        <?php if (!empty($p['vignette']) && is_file($p['vignette'])): ?>
+        <?php if (imageDisponible($p['vignette'] ?? null)): ?>
             <img src="<?= e($p['vignette']) ?>" alt="Aperçu de <?= e($p['titre']) ?>">
         <?php else: ?>
             <div class="banniere-vide">Image du projet à ajouter<br><code><?= e($p['vignette'] ?? '') ?></code></div>

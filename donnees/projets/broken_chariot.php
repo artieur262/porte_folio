@@ -6,7 +6,7 @@ return [
     'ordre'  => 3,
     'resume' => 'Jeu réalisé pendant une game jam.',
 
-    'type'          => 'Événement',   // à préciser : 'academique', 'personnel' ou 'professionnel'
+    'type'          => 'Événement',   // 'academique', 'personnel', 'professionnel' ou 'evenement'
     'cadre'         => 'Game jam',   // nom de la jam (ex. Game Jam IUT 2025)
     'statut'        => 'Terminé',
     'periode'       => '',

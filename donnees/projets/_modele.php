@@ -10,7 +10,7 @@ return [
     'resume' => 'Une phrase qui décrit le projet.',
 
     // ---- Informations clés ----
-    'type'          => 'academique',    // 'academique', 'personnel' ou 'professionnel'
+    'type'          => 'academique',    // 'academique', 'personnel', 'professionnel' ou 'evenement'
     'cadre'         => 'SAÉ 3.01',      // SAÉ, game jam, Nuit de l'info, stage...
     'statut'        => 'Terminé',       // Terminé, En cours, Prototype...
     'periode'       => 'Sept. – déc. 2025',
@@ -40,6 +40,7 @@ return [
         HTML,
 
     // ---- Preuves : captures, GIF, vidéos (mp4/webm) commentés ----
+    // Ajoute 'pleine_largeur' => true à une preuve pour qu'elle prenne toute la largeur.
     'preuves' => [
         ['fichier' => 'images/projets/mon_projet/capture1.png', 'legende' => 'Ce que montre la capture.'],
         ['fichier' => 'images/projets/mon_projet/demo.mp4',     'legende' => 'Vidéo de démonstration.'],

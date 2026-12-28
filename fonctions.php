@@ -1,12 +1,38 @@
 <?php
 // Fonctions utilitaires partagées par toutes les vues.
 
-// Libellés des types de projet (le PDF demande de distinguer ces trois catégories)
+// Types de projet : clé => libellé affiché.
+// Dans un projet, on peut écrire la clé ('evenement') ou le libellé ('Événement').
 const TYPES_PROJET = [
     'academique'    => 'Académique',
     'personnel'     => 'Personnel',
     'professionnel' => 'Professionnel',
+    'evenement'     => 'Événement',     // game jam, Nuit de l'info, hackathon...
 ];
+
+/** Renvoie la clé du type (ex. 'evenement') à partir de la clé ou du libellé, ou null si inconnu. */
+function cleType(?string $type): ?string
+{
+    $type = trim($type ?? '');
+    if (isset(TYPES_PROJET[$type])) {
+        return $type;
+    }
+    foreach (TYPES_PROJET as $cle => $libelle) {
+        if (mb_strtolower($libelle) === mb_strtolower($type)) {
+            return $cle;
+        }
+    }
+    return null;
+}
+
+/** Vrai si l'image existe : un fichier du site ou une adresse en ligne (http...). */
+function imageDisponible(?string $chemin): bool
+{
+    if (($chemin ?? '') === '') {
+        return false;
+    }
+    return preg_match('#^https?://#i', $chemin) === 1 || is_file(__DIR__ . '/' . $chemin);
+}
 
 /** Échappe un texte pour l'afficher sans risque dans du HTML. */
 function e(?string $texte): string
@@ -29,7 +55,9 @@ function chargerProjets(): array
         if ($nom[0] === '_') {
             continue;
         }
-        $projets[$nom] = require $fichier;
+        $projet         = require $fichier;
+        $projet['type'] = cleType($projet['type'] ?? null);
+        $projets[$nom]  = $projet;
     }
     uasort($projets, fn($a, $b) => ($a['ordre'] ?? 99) <=> ($b['ordre'] ?? 99));
     return $projets;
@@ -85,7 +113,7 @@ function afficherPreuve(array $preuve): string
     $fichier = $preuve['fichier'] ?? '';
     $legende = e($preuve['legende'] ?? '');
 
-    if ($fichier === '' || !is_file(__DIR__ . '/' . $fichier)) {
+    if (!imageDisponible($fichier)) {
         return '<figure class="preuve preuve-vide"><div class="preuve-media">Preuve à ajouter</div>'
             . '<figcaption>' . $legende . '</figcaption></figure>';
     }
@@ -97,5 +125,7 @@ function afficherPreuve(array $preuve): string
         $media = '<a href="' . e($fichier) . '" target="_blank" rel="noopener">'
             . '<img class="preuve-media" src="' . e($fichier) . '" alt="' . $legende . '" loading="lazy"></a>';
     }
-    return '<figure class="preuve">' . $media . '<figcaption>' . $legende . '</figcaption></figure>';
+    // 'pleine_largeur' => true : la preuve occupe toute la largeur de la galerie
+    $classe = !empty($preuve['pleine_largeur']) ? 'preuve preuve-large' : 'preuve';
+    return '<figure class="' . $classe . '">' . $media . '<figcaption>' . $legende . '</figcaption></figure>';
 }

@@ -10,7 +10,7 @@ return [
     'resume' => 'Site web pour les anciens étudiants de l’IUT de Montpellier-Sète.',
 
     // ---- Informations clés ----
-    'type'          => 'academique',    // 'academique', 'personnel' ou 'professionnel'
+    'type'          => 'academique',    // 'academique', 'personnel', 'professionnel' ou 'evenement'
     'cadre'         => 'academique (SAÉ 3)',      // SAÉ, game jam, Nuit de l'info, stage...
     'statut'        => 'Terminé',       // Terminé, En cours, Prototype...
     'periode'       => 'Oct 2026 – jun 2027',

@@ -26,7 +26,7 @@ $nbParType = array_count_values(array_filter(array_column($projets, 'type')));
     <?php foreach ($projets as $nom => $p): ?>
         <article class="carte-projet" data-type="<?= e($p['type'] ?? '') ?>">
             <div class="carte-vignette">
-                <?php if (!empty($p['vignette']) && is_file($p['vignette'])): ?>
+                <?php if (imageDisponible($p['vignette'] ?? null)): ?>
                     <img src="<?= e($p['vignette']) ?>" alt="" loading="lazy">
                 <?php else: ?>
                     <span aria-hidden="true"><?= e(mb_substr($p['titre'], 0, 1)) ?></span>

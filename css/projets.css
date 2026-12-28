@@ -36,13 +36,15 @@
 .badge-academique    { background: #e3f0fb; color: #1565c0; }
 .badge-personnel     { background: #f3e8fb; color: #7b1fa2; }
 .badge-professionnel { background: #e6f4ea; color: #2e7d32; }
-.badge-statut        { background: transparent; color: var(--texte-doux); border: 1px solid var(--bordure); }
+.badge-evenement     { background: #fff1e0; color: #b45309; }
+.badge-statut       { background: transparent; color: var(--texte-doux); border: 1px solid var(--bordure); }
 .badge-vide          { background: transparent; color: var(--texte-doux); border: 1px dashed var(--bordure); }
 
 @media (prefers-color-scheme: dark) {
     .badge-academique    { background: #15304a; color: #90caf9; }
     .badge-personnel     { background: #33204a; color: #ce93d8; }
     .badge-professionnel { background: #1b3a24; color: #a5d6a7; }
+    .badge-evenement     { background: #3d2a12; color: #fbbf74; }
 }
 
 .technos {
@@ -380,6 +382,16 @@
     border: 1px solid var(--bordure);
     border-radius: 8px;
     background: var(--surface);
+}
+
+/* Preuve en pleine largeur ('pleine_largeur' => true) : l'image garde ses proportions */
+.preuve-large {
+    grid-column: 1 / -1;
+}
+
+.preuve-large .preuve-media {
+    height: auto;
+    aspect-ratio: auto;
 }
 
 .preuve a:hover .preuve-media {

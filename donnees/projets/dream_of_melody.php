@@ -6,7 +6,7 @@ return [
     'ordre'  => 5,
     'resume' => 'Jeu réalisé pendant une game jam.',
 
-    'type'          => 'Événement',   // à préciser : 'academique', 'personnel' ou 'professionnel'
+    'type'          => 'Événement',   // 'academique', 'personnel', 'professionnel' ou 'evenement'
     'cadre'         => 'Game jam',   // nom de la jam (ex. Game Jam IUT 2025)
     'statut'        => 'Terminé',
     'periode'       => '',
@@ -14,7 +14,7 @@ return [
     'taille_equipe' => null,
     'technos'       => [],
 
-    'vignette' => 'https://img.itch.zone/aW1nLzE5NTE1MTk5LnBuZw==/347x500/N8fU0A.png',
+    'vignette' => 'images/projets/dream_of_melody/vignette.png',
     'liens'    => [
         ['texte' => 'Jouer sur itch.io', 'url' => 'https://flosiba.itch.io/dream-of-melody'],
     ],
