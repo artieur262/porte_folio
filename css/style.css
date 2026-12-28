@@ -484,6 +484,29 @@ body > footer p {
     color: #fff;
 }
 
+/* ---------- Message « Adresse copiée » (js/copier-email.js) ---------- */
+#notification-copie {
+    position: fixed;
+    left: 50%;
+    bottom: 1.5rem;
+    z-index: 40;
+    padding: 0.7rem 1.2rem;
+    border-radius: 999px;
+    background: var(--texte);
+    color: var(--fond);
+    font-weight: 500;
+    box-shadow: var(--ombre-survol);
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 10px);
+    transition: opacity 0.2s, transform 0.2s;
+}
+
+#notification-copie.visible {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
 /* ---------- Petits écrans ---------- */
 @media (max-width: 600px) {
     body > header {

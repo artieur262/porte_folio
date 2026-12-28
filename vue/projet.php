@@ -130,7 +130,7 @@ $suivant   = $noms[$position + 1] ?? null;
             </section>
 
             <section id="resultats">
-                <h2>Résultats et preuves</h2>
+                <h2>Résultats</h2>
                 <?= contenu($p['resultats'] ?? '', 'Ce qui a été obtenu à la fin du projet.') ?>
 
                 <?php if (!empty($p['preuves'])): ?>

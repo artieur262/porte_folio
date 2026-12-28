@@ -14,13 +14,14 @@ $projetActuel = $nomProjet ?? null;   // projet affiché, s'il y en a un
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= htmlspecialchars($titre) ?> | Mon Portfolio</title>
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/projets.css">
+    <link rel="stylesheet" href="<?= version('css/style.css') ?>">
+    <link rel="stylesheet" href="<?= version('css/projets.css') ?>">
     <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <script src="<?= version('js/copier-email.js') ?>" defer></script>
     <?php if ($page === 'accueil'): ?>
         <!-- Mascotte : seulement sur la page d'accueil -->
-        <link rel="stylesheet" href="css/mascotte.css">
-        <script src="js/mascotte.js" data-images="images/mascotte"></script>
+        <link rel="stylesheet" href="<?= version('css/mascotte.css') ?>">
+        <script src="<?= version('js/mascotte.js') ?>" data-images="images/mascotte"></script>
     <?php endif; ?>
 </head>
 
@@ -62,7 +63,7 @@ $projetActuel = $nomProjet ?? null;   // projet affiché, s'il y en a un
             <ul class="footer-contact">
                 <?php foreach ($liensContact as [$libelle, $url, $texte]): ?>
                     <li>
-                        <a class="footer-lien" href="<?= e($url) ?>" title="<?= e($texte) ?>" <?= str_starts_with($url, 'http') ? 'target="_blank" rel="noopener"' : '' ?>>
+                        <a class="footer-lien" href="<?= e($url) ?>" title="<?= str_starts_with($url, 'mailto:') ? 'Cliquer pour copier : ' : '' ?><?= e($texte) ?>" <?=str_starts_with($url, 'http') ? 'target="_blank" rel="noopener"' : '' ?>>
                             <?= iconeContact($libelle) ?>
                             <span><?= e($libelle) ?></span>
                         </a>

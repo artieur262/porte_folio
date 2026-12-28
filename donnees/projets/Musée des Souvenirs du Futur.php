@@ -5,7 +5,7 @@
     // Les textes longs s'écrivent entre <<<'HTML' et HTML : on peut y mettre des apostrophes et des balises.
 
     return [
-        'titre'  => 'nuit de l\'info 2026',                     // titre du projet
+        'titre'  => 'Musée des Souvenirs du Futur',                     // titre du projet
         'ordre'  => 6,                     // position dans la liste (1 = en premier)
         'resume' => 'Une phrase qui décrit le projet.',
 
@@ -15,13 +15,13 @@
         'statut'        => 'Terminé',       // Terminé, En cours, Prototype...
         'periode'       => '2026',
         'duree'         => '15 heures',
-        'taille_equipe' => 4,               // un nombre, ou "seul" ; null = pas encore renseigné
+        'taille_equipe' => '11 personnes',               // un nombre, ou "seul" ; null = pas encore renseigné
         'technos'       => ['TypeScript', 'React', 'HTML', 'CSS', 'Git'],
 
-        'vignette' => 'images/projets/mon_projet/vignette.png',   // image de la carte et de la bannière
+        'vignette' => 'images/projets/musee_souvenirs_futur/vignette.png',   // image de la carte et de la bannière
         'liens'    => [
             ['texte' => 'Code source', 'url' => 'https://github.com/Batpit21/NDI2026'],
-            // ['texte' => 'Démo',        'url' => 'https://...'],
+            ['texte' => 'Démo',        'url' => 'https://ndi.bradelet.fr/'],
         ],
 
         // ---- Contexte : commande, contraintes, durée, seul ou en équipe ----
@@ -34,7 +34,7 @@
         // ---- Méthodes de travail : organisation, outils, étapes ----
         'methodes' => <<<'HTML'
         <p>
-             
+            Nous avons profité de la Nuit de l'info pour découvrir de nouvelles technologies et frameworks, notamment React et TypeScript. Nous avons utilisé Git pour le contrôle de version et Trello pour la gestion des tâches. 
         </p>
         HTML,
 
@@ -48,8 +48,8 @@
         // ---- Preuves : captures, GIF, vidéos (mp4/webm) commentés ----
         // Ajoute 'pleine_largeur' => true à une preuve pour qu'elle prenne toute la largeur.
         'preuves' => [
-            ['fichier' => 'images/projets/mon_projet/capture1.png', 'legende' => 'Ce que montre la capture.'],
-            ['fichier' => 'images/projets/mon_projet/demo.mp4',     'legende' => 'Vidéo de démonstration.'],
+            ['fichier' => 'images/projets/musee_souvenirs_futur/capture1.png', 'legende' => 'Ce que montre la capture.'],
+            ['fichier' => 'images/projets/musee_souvenirs_futur/demo.mp4',     'legende' => 'Vidéo de démonstration.'],
         ],
 
         // ---- Compétences du BUT (clés et AC : voir donnees/competences.php) ----

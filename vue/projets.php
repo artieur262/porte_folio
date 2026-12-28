@@ -60,4 +60,4 @@ $nbParType = array_count_values(array_filter(array_column($projets, 'type')));
     <?php endforeach; ?>
 </section>
 
-<script src="js/projets.js"></script>
+<script src="<?= version('js/projets.js') ?>"></script>

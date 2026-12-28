@@ -69,6 +69,16 @@ function iconeContact(string $libelle): string
         . 'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . $dessin . '</svg>';
 }
 
+/**
+ * Adresse d'un fichier CSS ou JS avec sa date de modification (ex. css/style.css?v=1767000000) :
+ * le navigateur recharge le fichier dès qu'il change, au lieu de garder l'ancien en cache.
+ */
+function version(string $fichier): string
+{
+    $chemin = __DIR__ . '/' . $fichier;
+    return e($fichier) . (is_file($chemin) ? '?v=' . filemtime($chemin) : '');
+}
+
 /** Lien vers la page d'un projet. */
 function lienProjet(string $nom): string
 {
