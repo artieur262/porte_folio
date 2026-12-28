@@ -9,10 +9,15 @@
     <p>Étudiant en BUT Informatique parcours RADV (Réalisation d'Applications et Développement Web) à l'IUT de Montpellier-Sète.</p>
     <div class="boutons-presentation">
         <a class="bouton-principal" href="main.php?page=projets">Voir mes projets</a>
-        <?php // Chemin du CV : donnees/contact.php ?>
+        <?php // Chemin du CV : donnees/contact.php 
+        ?>
+        <?php // Si le CV est disponible, on affiche le bouton de téléchargement 
+        ?>
         <?php if (cvDisponible($contact)): ?>
             <a class="bouton-secondaire" href="<?= lienFichier($contact['cv']) ?>" download="CV_RAGUIN_Mateo.pdf">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3v12M7 10l5 5 5-5M5 21h14" />
+                </svg>
                 Télécharger mon CV
             </a>
         <?php endif; ?>
@@ -48,7 +53,7 @@
     <h2>Objectifs</h2>
     <p>
         Après le BUT Informatique, je souhaite poursuivre mes études en école d'ingénieur en informatique.
-        et aussi développer mes compétences professionnelles. 
+        et aussi développer mes compétences professionnelles.
     </p>
 </section>
 

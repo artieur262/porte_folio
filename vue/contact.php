@@ -44,3 +44,26 @@ $descriptions = [
         <?php endif; ?>
     </ul>
 </section>
+
+<section id="emotions-mascotte">
+    <h2>Fais réagir Xut</h2>
+    <p>Xut, la mascotte que j’ai animée pendant la Nuit de l’info, attend en bas à droite. Choisis une émotion :</p>
+    <?php
+    // Clé = émotion de js/mascotte.js (Mascotte.emotions), valeur = [emoji, texte du bouton]
+    $emotions = [
+        'content'  => ['🙂', 'Content'],
+        'joie'     => ['😄', 'Joie'],
+        'surprise' => ['😮', 'Surprise'],
+        'colere'   => ['😠', 'Colère'],
+        'peur'     => ['😱', 'Peur'],
+        'bizarre'  => ['👾', 'Bizarre'],
+    ];
+    ?>
+    <div class="boutons-emotions">
+        <?php foreach ($emotions as $cle => [$emoji, $texte]): ?>
+            <button type="button" class="bouton-emotion" data-emotion="<?= e($cle) ?>">
+                <span aria-hidden="true"><?= $emoji ?></span> <?= e($texte) ?>
+            </button>
+        <?php endforeach; ?>
+    </div>
+</section>

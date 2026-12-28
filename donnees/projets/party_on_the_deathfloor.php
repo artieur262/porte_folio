@@ -19,9 +19,21 @@ return [
         ['texte' => 'Jouer sur itch.io', 'url' => 'https://artieur262n2.itch.io/party-on-the-deathfloor'],
     ],
 
-    'contexte'  => 'Thème imposé étaint "fête des clicks", on est donc parti sur un jeu uniquement à la souris où on devait cliquer sur des personnages supect dans une boite de nuit.',   // thème imposé, contraintes, durée de la jam...
-    'methodes'  => 'Nous avons utilisé une division du travail où j\'étais le chef de projet et j\'ai donc organisé le travail de l\'équipe. Nous avons utilisé Git pour le versionning.',
-    'resultats' => 'Nous avons réussi à créer un jeu jouable et amusant en seulement 36 heures, en respectant le thème imposé et en travaillant efficacement en équipe.',
+    'contexte'  => <<<'HTML'
+    <p> 
+        Thème imposé étaint "fête des clicks", on est donc parti sur un jeu uniquement à la souris où on devait cliquer sur des personnages supect dans une boite de nuit.',   // thème imposé, contraintes, durée de la jam...
+    </p>
+    HTML,
+    'methodes'  => <<<'HTML'
+        <p>
+            Nous avons utilisé une division du travail où j\'étais le chef de projet et j\'ai donc organisé le travail de l\'équipe. Nous avons utilisé Git pour le versionning.
+        </p>
+    HTML,
+    'resultats' => <<<'HTML'
+        <p>
+            Nous avons réussi à créer un jeu jouable et amusant en seulement 36 heures, en respectant le thème imposé et en travaillant efficacement en équipe.
+        </p>
+    HTML,
 
     'preuves' => [
         ['fichier' => 'images/projets/party_on_the_deathfloor/capture1.png', 'legende' => 'Capture du jeu.'],

@@ -450,6 +450,54 @@ main > section {
     font-weight: 600;
 }
 
+/* Boutons d'émotions de la mascotte */
+#emotions-mascotte {
+    margin-top: 3rem;
+    padding: 1.5rem;
+    border: 1px dashed var(--bordure);
+    border-radius: var(--rayon);
+}
+
+#emotions-mascotte h2 {
+    margin-bottom: 0.3rem;
+    font-size: 1.3rem;
+}
+
+#emotions-mascotte p {
+    color: var(--texte-doux);
+}
+
+.boutons-emotions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.bouton-emotion {
+    margin: 0;
+    padding: 0.55rem 1.1rem;
+    border: 1px solid var(--bordure);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--texte);
+    font-weight: 500;
+    transition: transform 0.15s, border-color 0.15s, background 0.15s;
+}
+
+.bouton-emotion span {
+    font-size: 1.15rem;
+}
+
+.bouton-emotion:hover {
+    border-color: var(--accent);
+    background: var(--accent-clair);
+    transform: translateY(-2px);
+}
+
+.bouton-emotion:active {
+    transform: scale(0.96);
+}
+
 /* La carte E-mail est mise en avant : elle prend deux colonnes quand il y a la place */
 @media (min-width: 640px) {
     .carte-email {

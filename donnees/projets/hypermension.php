@@ -29,11 +29,17 @@ return [
         </p>
         HTML,
 
-    'methodes' => '',
+    'methodes' => <<<'HTML'
+        <p>
+            j'ai utilisé python et pygame pour créer le jeu. j'ai utilisé git pour versionner le projet.
+            j'ai utilisé une structure de données qui représente l'espace en 3D mais d'afficher uniquement un plan en 2D, et permet de passer d'une face à l'autre (xy, xz...).
+        </p>
+        HTML,
 
     'resultats' => <<<'HTML'
         <p>
             les mécaniques du jeu sont basées sur les changements de plan (parallement ou perpendiculairement).
+            j'ai beaucoup appris par ce jeu, notamment sur le fonctionnement des jeux vidéo aussi sur la conception et l'héritage.
         </p>
         HTML,
 
@@ -43,7 +49,9 @@ return [
 
     // Savoir-faire (étiquettes) + compétences du BUT. Proposition à relire et compléter.
     'competences' => [
-        'Programmation', 'Design de jeu', 'UX/UI',
+        'Programmation',
+        'Design de jeu',
+        'UX/UI',
         'realiser' => [
             'ac'            => [3],
             'justification' => 'Projet suivi seul pendant trois ans : versionné avec Git, avec une V1 terminée et une V2 en cours, ce qui m\'a obligé à garder un code organisé et maintenable.',

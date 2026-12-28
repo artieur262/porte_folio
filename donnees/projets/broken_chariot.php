@@ -19,9 +19,21 @@ return [
         ['texte' => 'Jouer sur itch.io', 'url' => 'https://tachubletran.itch.io/broken-chariot'],
     ],
 
-    'contexte'  => 'On devait créer un jeu avec plusieurs thèmes imposés aléatoirement. [\'outils\', \'véhicules\', \'fantasy\'] dans une durée de 48h.',   // thème imposé, contraintes, durée de la jam...
-    'methodes'  => 'On a utilisé une division du travail pour répartir les tâches. Chaque parti avec un sous chef spécilalisé [code, design et son]. On a utilisé kanban pour organiser notre travail et git pour le versionning.',
-    'resultats' => 'La répartition des respossablités a permis de maximiser l\'efficacité de notre travail et de rendre le projet plus réussi et fini dans les temps impartis.',
+    'contexte'  => <<<'HTML'
+        <p>
+            On devait créer un jeu avec plusieurs thèmes imposés aléatoirement. ['outils', 'véhicules', 'fantasy'] dans une durée de 48h.
+        </p>
+    HTML,
+    'methodes'  => <<<'HTML'
+        <p>
+            On a utilisé une division du travail pour répartir les tâches. Chaque parti avec un sous chef spécilalisé [code, design et son]. On a utilisé kanban pour organiser notre travail et git pour le versionning.
+        </p>
+    HTML,
+    'resultats' => <<<'HTML'
+        <p>
+            La répartition des respossablités a permis de maximiser l\'efficacité de notre travail et de rendre le projet plus réussi et fini dans les temps impartis.
+        </p>
+    HTML,
     'preuves' => [
         ['fichier' => 'images/projets/broken_chariot/capture1.png', 'legende' => 'Capture du jeu.'],
     ],

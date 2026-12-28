@@ -42,10 +42,35 @@ class Mascotte {
     static tiltSequence = [[2, 90], [1, 1200], [2, 90], [0, 0]];
 
     /** Animations : une image par étape, et le tremblement (px) de chaque étape. */
+    // (reprises de ts/mascot/mascot.ts : imageDicoType et tremblementDico)
     static animations = {
         blabla: { images: [0, 2, 1, 1, 2, 0], tremblement: [0, 0, 0, 0, 0, 0] },
         surprise: { images: [0, 1, 2, 1, 2, 2, 0], tremblement: [0, 0, 2, 1, 2, 2, 0] },
+        joie: { images: [0, 1, 2, 1, 2, 1, 2, 2, 2, 0], tremblement: [0, 0, 3, 0, 3, 0, 4, 3, 2, 0] },
+        colere: { images: [0, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 0], tremblement: [0, 0, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0] },
+        peur: { images: [0, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 0], tremblement: [0, 0, 2, 2, 2, 3, 3, 3, 2, 2, 2, 1, 0] },
     };
+
+    /**
+     * Émotions jouées par les boutons de la page Contact (data-emotion="...").
+     * animation : clé de Mascotte.animations (null = simple mouvement de tête) ; pas : durée d'une étape en ms ;
+     * messages : un est choisi au hasard ; corrompu : remplace quelques lettres (effet « bug » du jeu du musée).
+     */
+    static emotions = {
+        content: { animation: null, messages: ['Je suis content de te voir !', 'Merci de passer par ici !'] },
+        joie: { animation: 'joie', pas: 150, messages: ['Youpi ! Tu as trouvé l’adresse e-mail ?', 'Trop bien !'] },
+        surprise: { animation: 'surprise', pas: 200, messages: ['Oh ! Je ne m’y attendais pas !', 'Quoi ?!'] },
+        colere: { animation: 'colere', pas: 120, messages: ['Grrr ! Arrête de cliquer partout !', 'Ça suffit maintenant !'] },
+        peur: { animation: 'peur', pas: 150, messages: ['Aaah ! Qu’est-ce que c’était ?', 'J’ai peur du noir…'] },
+        bizarre: { animation: 'surprise', pas: 200, corrompu: true, messages: ['Ça me semble bizarre ici...', 'Il y a quelque chose qui cloche...'] },
+    };
+
+    /** Quelques lettres remplacées par des lettres cyrilliques de même taille (voir ts/mascot/mascot.ts). */
+    static lettresCorrompues = { a: 'ә', e: 'э', o: 'ө', n: 'и', r: 'г', s: 'з', u: 'п', m: 'ш', i: 'ї', c: 'є', b: 'б', h: 'ћ', g: 'ҕ', y: 'ү', ' ': '_', '.': ':' };
+
+    static corrompre(texte, taux = 0.15) {
+        return [...texte].map((c) => (Math.random() < taux && Mascotte.lettresCorrompues[c]) || c).join('');
+    }
 
     /**
      * @param {string} dossierImages dossier qui contient xut.png, xuttilt.png et xutsmear.png
@@ -163,6 +188,28 @@ class Mascotte {
         this.messageSet('');
     }
 
+    /** Joue une émotion de Mascotte.emotions : animation + tremblement + message. */
+    async jouerEmotion(nom) {
+        const emotion = Mascotte.emotions[nom];
+        if (!emotion) return;
+        let message = emotion.messages[Math.floor(Math.random() * emotion.messages.length)];
+        if (emotion.corrompu) message = Mascotte.corrompre(message);
+
+        if (emotion.animation) {
+            // La bulle s'ouvre sans le mouvement de tête de messageOpen : c'est l'animation qui joue
+            clearTimeout(this.hideTimer);
+            this.messageSet(message);
+            this.hideTimer = setTimeout(() => this.messageClose(), 4000);
+            await this.playAnimation(emotion.animation, emotion.pas);
+        } else {
+            // Interrompt l'animation en cours, puis simple mouvement de tête avec le message
+            this.animRun++;
+            this.shake(0);
+            this.animating = false;
+            this.messageOpen(message, 4000);
+        }
+    }
+
     /** Affiche un message puis le cache après timeout ms (0 = reste ouvert). */
     messageOpen(message, timeout = 3000) {
         if (this.mute) return;
@@ -181,5 +228,10 @@ window.addEventListener('DOMContentLoaded', () => {
     const mascotte = new Mascotte(dossierMascotte);
     setTimeout(() => mascotte.messageOpen('bienvenue', 4000), 800);
     mascotte.startImageAnimation();
-    window.mascotte = mascotte; // pour la tester dans la console : mascotte.playAnimation('surprise')
+    window.mascotte = mascotte; // pour la tester dans la console : mascotte.jouerEmotion('peur')
+
+    // Boutons d'émotions (page Contact) : <button data-emotion="joie">
+    document.querySelectorAll('[data-emotion]').forEach((bouton) => {
+        bouton.addEventListener('click', () => mascotte.jouerEmotion(bouton.dataset.emotion));
+    });
 });
