@@ -3,16 +3,16 @@
 
 return [
     'titre'  => 'Dyslexinator',
-    'ordre'  => 2,
+    'ordre'  => 4,
     'resume' => 'Simulateur de dyslexie interactif en C# avec MonoGame.',
 
-    'type'          => 'personnel',   // à vérifier
-    'cadre'         => '',
+    'type'          => 'personnel',
+    'cabdre'         => 'personnel',
     'statut'        => 'En cours',
-    'periode'       => '',
-    'duree'         => '',
-    'taille_equipe' => null,
-    'technos'       => ['C#', 'MonoGame'],
+    'periode'       => 'debut 2027',
+    'duree'         => 'inconnue',
+    'taille_equipe' => 'seul',
+    'technos'       => ['C#', 'MonoGame',  'Git'],
 
     'vignette' => 'images/projets/dyslexinator/vignette.png',
     'liens'    => [],
@@ -20,6 +20,7 @@ return [
     'contexte' => <<<'HTML'
         <p>
             dyslexie est un projet qui a pour but de créer un simulateur de dyslexie.
+            il permettra aux joueurs de comprendre les difficultés rencontrées par les personnes dyslexiques. 
             le projet vient juste de démarrer.
         </p>
         <p>
@@ -27,6 +28,7 @@ return [
             difficultés rencontrées par les personnes dyslexiques.
             le simulateur utilisera des techniques interactives pour reproduire les effets de la
             dyslexie sur la lecture et l'écriture, offrant ainsi une expérience immersive et éducative.
+            il aura aussi un coté ludique et une évolution du niveau de difficulté justifiée par l'histoire du jeu.
         </p>
         HTML,
 
@@ -41,7 +43,8 @@ return [
     'resultats' => <<<'HTML'
         <p>
             elle aura des mécaniques variées comme la lecture de textes mélangés, des lettres inversées,
-            une gestion de l'énergie, une possibilité de se concentrer sur certain mots...
+            une gestion de l'énergie, une possibilité de se concentrer sur certain mots en contre partie de l'énergie.
+            plus 
         </p>
         HTML,
 
@@ -49,12 +52,9 @@ return [
         ['fichier' => 'images/projets/dyslexinator/capture1.png', 'legende' => 'Texte mélangé affiché par le simulateur.'],
     ],
 
-    'competences' => [],
-
-    'contribution' => '',
+    'competences' => ['Programmation', 'Design de jeu', 'UX/UI'],
 
     'apprentissages' => [
-        'techniques' => '',
-        'humains'    => '',
+        'techniques' => 'c# et monogame, gestion de projet, conception de jeux interactifs',
     ],
 ];

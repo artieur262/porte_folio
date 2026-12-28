@@ -6,7 +6,8 @@
 /** @var array  $competences Référentiel des compétences du BUT */
 $p = $projet;
 
-$enEquipe = (nombreMembres($p['taille_equipe'] ?? null) ?? 0) > 1 ||!empty(trim($p['contribution'] ?? ''));
+// La section « Ma contribution » n'apparaît que si le champ 'contribution' est rempli
+$aContribution = trim($p['contribution'] ?? '') !== '';
 
 // Sommaire de la page
 $sommaire = [
@@ -15,7 +16,7 @@ $sommaire = [
     'resultats'   => 'Résultats et preuves',
     'competences' => 'Compétences travaillées',
 ];
-if ($enEquipe) {
+if ($aContribution) {
     $sommaire['contribution'] = 'Ma contribution';
 }
 $sommaire['bilan'] = 'Bilan';
@@ -159,10 +160,10 @@ $suivant   = $noms[$position + 1] ?? null;
                 <?php endif; ?>
             </section>
 
-            <?php if ($enEquipe): ?>
+            <?php if ($aContribution): ?>
                 <section id="contribution">
                     <h2>Ma contribution</h2>
-                    <?= contenu($p['contribution'] ?? '', 'Ce que j\'ai réalisé personnellement dans l\'équipe.') ?>
+                    <?= $p['contribution'] ?>
                 </section>
             <?php endif; ?>
 
@@ -173,10 +174,14 @@ $suivant   = $noms[$position + 1] ?? null;
                         <h3>Apprentissages techniques</h3>
                         <?= contenu($p['apprentissages']['techniques'] ?? '') ?>
                     </div>
-                    <div>
-                        <h3>Apprentissages humains</h3>
-                        <?= contenu($p['apprentissages']['humains'] ?? '') ?>
-                    </div>
+                    <?php // Affiché seulement si le champ 'humains' existe dans le projet ?>
+                    <?php if (array_key_exists('humains', $p['apprentissages'] ?? [])): ?>
+                        <div>
+                            <h3>Apprentissages humains</h3>
+                            <?= contenu($p['apprentissages']['humains']) ?>
+                        </div>
+                    <?php endif; ?>
+
                 </div>
             </section>
 

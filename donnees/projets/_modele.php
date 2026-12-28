@@ -1,4 +1,4 @@
-<?php
+²<?php
 // MODÈLE DE PROJET : copie ce fichier, renomme-le (ex. mon_projet.php, sans "_" au début)
 // et remplis les champs. Le nom du fichier sert d'adresse : main.php?page=projet&nom=mon_projet
 // Un champ laissé vide s'affiche « À compléter » sur le site.
@@ -58,6 +58,7 @@ return [
     ],
 
     // ---- Contribution personnelle (obligatoire pour un projet en équipe) ----
+    // Laisse '' (vide) pour un projet fait seul : la section disparaîtra de la page.
     'contribution' => <<<'HTML'
         <ul>
             <li>Ce que j'ai fait moi-même.</li>
@@ -65,6 +66,7 @@ return [
         HTML,
 
     // ---- Bilan : apprentissages techniques et humains ----
+    // Supprime la ligne 'humains' si elle ne concerne pas ce projet : le bloc disparaîtra de la page.
     'apprentissages' => [
         'techniques' => <<<'HTML'
             <p>Ce que j'ai appris techniquement.</p>

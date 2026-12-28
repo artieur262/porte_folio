@@ -3,7 +3,7 @@
 
 return [
     'titre'  => 'Hypermension',
-    'ordre'  => 1,
+    'ordre'  => 2,
     'resume' => 'Jeu de puzzle en 3D dans un seul plan 2D, basé sur les changements de plan.',
 
     'type'          => 'personnel',   // à préciser : 'academique', 'personnel' ou 'professionnel'
@@ -12,10 +12,13 @@ return [
     'periode'       => '2023-2026',
     'duree'         => '3 ans',
     'taille_equipe' => "seul",
-    'technos'       => ["python", "pygame"],
+    'technos'       => ["Python", "Pygame",  'Git'],
 
     'vignette' => 'images/projets/hypermension/vignette.png',
-    'liens'    => [],
+    'liens'    => [
+        ['texte' => 'Code source', 'url' => 'https://github.com/artieur262/Hypermension/tree/1.0'],
+        // ['texte' => 'Télécharger', 'url' => 'https://artieur262.itch.io/hypermension'],
+    ],
 
     'contexte' => <<<'HTML'
         <p>
@@ -37,12 +40,10 @@ return [
         ['fichier' => 'images/projets/hypermension/capture1.png', 'legende' => 'Capture du changement de plan.'],
     ],
 
-    'competences' => [],
+    'competences' => ['Programmation', 'Design de jeu', 'UX/UI'],
 
-    'contribution' => '',
 
     'apprentissages' => [
-        'techniques' => '',
-        'humains'    => '',
+        'techniques' => 'Python et Pygame, conception de jeux interactifs, gestion de projet',
     ],
 ];
