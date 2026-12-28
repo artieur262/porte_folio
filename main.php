@@ -17,12 +17,17 @@ $contact = require __DIR__ . '/donnees/contact.php';
 // Pages autorisées : clé = paramètre ?page=..., valeur = [titre, fichier de vue]
 $pages = [
     'accueil' => ['Accueil',  'vue/accueil.php'],
-    'apropos' => ['À propos', 'vue/apropos.php'],
     'projets' => ['Projets',  'vue/projets.php'],
     'contact' => ['Contact',  'vue/contact.php'],
 ];
 
 $page = $_GET['page'] ?? 'accueil';
+
+// L'ancienne page « À propos » fait maintenant partie de l'accueil
+if ($page === 'apropos') {
+    header('Location: main.php#qui-suis-je', true, 301);
+    exit;
+}
 
 if ($page === 'projet' && isset($_GET['nom'], $projets[$_GET['nom']])) {
     // Page de détail d'un projet

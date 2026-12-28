@@ -9,11 +9,11 @@ class Mascotte {
         aide: 'Je suis là pour t’aider !',
         projets: 'Va voir mes projets dans le menu « Projets » !',
         contact: 'Une question ? Passe par la page Contact.',
-        apropos: 'Mon parcours est dans « À propos ».',
+        parcours: 'Mon parcours est juste en dessous, fais défiler la page !',
     };
 
     /** Messages affichés au hasard quand on clique sur la mascotte. */
-    static messagesClic = ['projets', 'apropos', 'contact', 'aide'];
+    static messagesClic = ['projets', 'parcours', 'contact', 'aide'];
 
     /** Mouvement de tête : [image, durée en ms]. 0 = normale, 1 = penchée, 2 = smear (transition). */
     static tiltSequence = [[2, 90], [1, 1200], [2, 90], [0, 0]];

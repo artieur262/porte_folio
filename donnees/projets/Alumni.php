@@ -40,13 +40,15 @@ return [
 
     // ---- Résultats obtenus ----
     'resultats' => <<<'HTML'
-        <p>Le projet n'est pas encore terminé, mais à ce jour, nous avons fait des progrès significatifs.</p>
+        <p>Le projet n'est pas encore terminé, mais à ce jour, nous avons fait des progrès significatifs.
+            À ce jour, nous avons mis en place une page de connexion, une page d'inscription, une page de profil et des gestions des alumnis pour les administrateurs.
+        </p>
         HTML,
 
     // ---- Preuves : captures, GIF, vidéos (mp4/webm) commentés ----
     'preuves' => [
         ['fichier' => 'images/projets/mon_projet/capture1.png', 'legende' => 'Ce que montre la capture.'],
-        ['fichier' => 'images/projets/mon_projet/demo.mp4',     'legende' => 'Vidéo de démonstration.'],
+        // ['fichier' => 'images/projets/mon_projet/demo.mp4',     'legende' => 'Vidéo de démonstration.'],
     ],
 
     // ---- Compétences du BUT (clés et AC : voir donnees/competences.php) ----

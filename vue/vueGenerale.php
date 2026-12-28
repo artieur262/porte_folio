@@ -32,7 +32,6 @@ $projetActuel = $nomProjet ?? null;   // projet affiché, s'il y en a un
         <nav>
             <ul>
                 <li><a href="main.php?page=accueil" <?= $page === 'accueil' ? 'aria-current="page"' : '' ?>>Accueil</a></li>
-                <li><a href="main.php?page=apropos" <?= $page === 'apropos' ? 'aria-current="page"' : '' ?>>À propos</a></li>
                 <li class="menu-deroulant">
                     <a href="main.php?page=projets" class="<?= in_array($page, ['projets', 'projet']) ? 'actif' : '' ?>" <?= $page === 'projets' ? 'aria-current="page"' : '' ?>>Projets</a>
                     <ul class="sous-menu">
